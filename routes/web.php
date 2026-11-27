@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\ClientController;
+use App\Http\Controllers\Admin\ConnectionController;
 use App\Http\Controllers\Admin\EntitlementController;
 use App\Http\Controllers\ClientDashboardController;
 use App\Http\Controllers\HomeDashboardController;
@@ -25,6 +26,23 @@ Route::middleware(['auth'])->group(function () {
             ->name('entitlements.store');
         Route::patch('entitlements/{entitlement}/toggle', [EntitlementController::class, 'toggle'])
             ->name('entitlements.toggle');
+
+        Route::middleware(['permission:connections.manage'])->scopeBindings()->group(function () {
+            Route::get('clients/{client}/connections', [ConnectionController::class, 'index'])
+                ->name('connections.index');
+            Route::get('clients/{client}/connections/create', [ConnectionController::class, 'create'])
+                ->name('connections.create');
+            Route::post('clients/{client}/connections', [ConnectionController::class, 'store'])
+                ->name('connections.store');
+            Route::get('clients/{client}/connections/{connection}/edit', [ConnectionController::class, 'edit'])
+                ->name('connections.edit');
+            Route::put('clients/{client}/connections/{connection}', [ConnectionController::class, 'update'])
+                ->name('connections.update');
+            Route::post('clients/{client}/connections/{connection}/test', [ConnectionController::class, 'test'])
+                ->name('connections.test');
+            Route::post('clients/{client}/connections/{connection}/sync', [ConnectionController::class, 'sync'])
+                ->name('connections.sync');
+        });
     });
 });
 
