@@ -1,0 +1,47 @@
+# CHANGELOG — DRC Estudio
+
+El formato sigue versiones con fecha. Cada entrada dice qué quedó disponible y qué hay que tener en cuenta para correrla.
+
+---
+
+## [v0.2.0] — 2026-11-27 — Conexiones del cliente
+
+### Added
+
+- El estudio carga, edita y desactiva la conexión de cada cliente desde el padrón.
+- Probar la conexión actualiza el estado sin tocar la fecha de última sincronización.
+- Sincronizar encola el job solo si la conexión está activa.
+- La API key se guarda cifrada. La pantalla no la vuelve a mostrar.
+
+### Notes
+
+- No hace falta migración ni seeder nuevo. El permiso `connections.manage` ya existía.
+- El pull de Labit sigue vacío: los tableros no se llenan con esta versión.
+- El alta pública sigue cerrada. El test de Breeze que esperaba `/register` ahora espera 404.
+
+---
+
+## [v0.1.0] — 2026-11-25 — Plataforma base
+
+### Added
+
+- Auth con Breeze (Livewire + Volt): login, recupero de clave, perfil y logout. El registro público queda cerrado.
+- Roles `super_admin`, `analyst`, `client_admin` y `client_viewer`, con permisos de clientes, conexiones, entitlements y tableros.
+- Padrón de clientes del estudio: listado, alta y edición.
+- Plantillas de tablero Financiero e Impuestos, asignación por cliente y activación del entitlement.
+- Panel de inicio distinto para el estudio y para el cliente.
+- Ficha de tablero con KPIs del mes (ventas, cobranzas, pagos, neto bancario) y tabla de obligaciones.
+- Warehouse `fact_invoices`, `fact_collections`, `fact_payments`, `fact_bank_movements` y `fact_tax_obligations`, con unicidad por cliente, origen e id externo.
+- Contrato `ErpConnector`, `ConnectorManager` y `LabitConnector` (prueba de conexión; el pull todavía no trae datos).
+- `SyncClientConnectionJob` para probar la conexión y recorrer las capabilities.
+
+### Notes
+
+- Arranque local: `composer install`, copiar `.env.example`, `php artisan key:generate`, `php artisan migrate --seed`, `npm install`, `npm run build`, `php artisan serve`.
+- Local usa SQLite. Producción usa PostgreSQL y Redis: ver `docs/deploy-ubuntu-vps.md`.
+- Los tableros leen el warehouse. Hasta que exista el sync de v0.3.0, los KPIs quedan en cero y la tabla de impuestos vacía.
+- Password de los usuarios demo: `password`.
+
+---
+
+> La próxima entrada se agrega al mergear una versión de la cola, arriba de esta.
