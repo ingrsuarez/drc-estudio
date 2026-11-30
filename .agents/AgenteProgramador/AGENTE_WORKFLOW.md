@@ -353,7 +353,7 @@ El PR se puede mergear **solo si todo esto es verdad**:
 - [ ] Si requiere permisos/seeders/migraciones o cambios en workers/queues: figuran en "Notas de deploy" del PR. El deploy no forma parte del merge.
 - [ ] Rodrigo autorizó explícitamente el merge de este PR.
 
-**Después del merge (lo hace Rodrigo, nunca el agente directo a `main`):** mover el prompt de `en_proceso/` a `completados/`, marcar la versión como completada en `STATUS.md`/`ROADMAP.md`/`CHANGELOG.md` y crear el tag `vX.Y.Z` sobre el commit de merge. El deploy al VPS es una decisión aparte de Rodrigo.
+**Después del merge, solo Rodrigo** (nunca el Programador ni ningún otro agente) mueve el prompt de `en_proceso/` a `completados/`, marca la versión como completada en `STATUS.md`/`ROADMAP.md`/`CHANGELOG.md` y **crea el tag** `vX.Y.Z` sobre el commit de merge. El Programador **no crea el tag**, ni siquiera después de que el PR ya esté mergeado. El deploy al VPS es una decisión aparte de Rodrigo.
 
 ---
 
