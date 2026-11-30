@@ -4,6 +4,33 @@ El formato sigue versiones con fecha. Cada entrada dice qué quedó disponible y
 
 ---
 
+## [En revisión] — 2026-11-30 — Carpeta `.agents` (workflow de agentes)
+
+Esta entrada es documentación. **No es una versión de producto** y no cambia el tag `v0.2.0`.
+
+### Added
+
+- Carpeta `.agents/` completa, adaptada a DRC Estudio: reglas comunes, workflow del Programador, plantilla de prompts, CEO, PM, QA, Reviewer, Designer y skills de UI que sí aplican.
+- El Programador toma prompts de `agent-bootstrap/prompts/pendientes/`, de a uno, reclama con rama publicada desde `main` y docs actualizados, y cierra con un PR abierto hacia `main`. No mergea, no crea tags, no despliega y no borra la rama.
+- Queda anotado que este repo no tiene `develop` y que crearla es una decisión de Rodrigo.
+
+### Changed (r2, 2026-11-30)
+
+Respuesta a la revisión de Diego sobre `f351564`:
+
+- Se sacó la skill `find-skills` (instalaba skills remotas fuera de `.agents/`).
+- `web-design-guidelines` usa una copia local vendorizada de las reglas (MIT, Vercel Labs, commit `4ecfb9fb`), sin bajar instrucciones remotas.
+- `REGLAS_AGENTES.md` e `inicio-sesion.md` prohíben que una skill instale software o ejecute instrucciones remotas, y que los cambios a `.agents/` entren solo por PR.
+- El tag `vX.Y.Z` lo crea solo Rodrigo, también después del merge.
+- El AgenteReviewer solo deja reviews Comment y no revisa trabajo propio.
+
+### Notes
+
+- Este cambio espera re-revisión de Diego (toca `.agents/`) y el merge de Rodrigo.
+- No agrega CI. Este repo todavía no tiene `.github/`.
+
+---
+
 ## [v0.2.0] — 2026-11-27 — Conexiones del cliente
 
 ### Added
