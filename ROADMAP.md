@@ -1,7 +1,7 @@
 # ROADMAP — DRC Estudio
 
 > Versiones planificadas, en progreso y completadas.
-> Última actualización: 2026-11-27 — **v0.2.0** lista para mergear a `main`. La cola de prompts queda vacía.
+> Última actualización: 2026-11-30 — **v0.2.0** está en `main` (tag `v0.2.0`). En revisión: carpeta `.agents/` en la rama `chore/agentes-programador-workflow` (PR a `main`). La cola de prompts de producto sigue vacía.
 
 ---
 
@@ -30,6 +30,7 @@ La rama de integración es `main`. La cola vive en `agent-bootstrap/prompts/`.
 
 | Versión | Nombre | Estado | Rama |
 |---|---|---|---|
+| — (docs) | Carpeta `.agents` y workflow de agentes | En revisión (PR a `main`, sin merge) | `chore/agentes-programador-workflow` |
 
 ---
 
@@ -68,6 +69,8 @@ La próxima a definir es **v0.3.0 — Sync Labit al warehouse**.
 - Alta de usuarios del cliente desde el estudio (`users.manage` existe y no tiene pantalla)
 - Filtro de período en el tablero financiero (hoy es el mes en curso)
 - Más plantillas además de Financiero e Impuestos
+- **A definir por Rodrigo:** ¿crear una rama `develop` de integración, o seguir integrando en `main`?
+- **A definir por Rodrigo:** CI de GitHub Actions (hoy no hay `.github/`), `BLUEPRINT.md` (lo menciona STATUS y todavía no existe), paleta de marca, e iconografía.
 
 ---
 
