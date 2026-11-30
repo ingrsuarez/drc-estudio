@@ -1,7 +1,7 @@
 # ROADMAP — DRC Estudio
 
 > Versiones planificadas, en progreso y completadas.
-> Última actualización: 2026-11-30 — **v0.2.0** está en `main` (tag `v0.2.0`). En revisión: carpeta `.agents/` en la rama `chore/agentes-programador-workflow` (PR a `main`). La cola de prompts de producto sigue vacía.
+> Última actualización: 2026-11-30 — **v0.2.0** está en `main` (tag `v0.2.0`). En revisión: carpeta `.agents/` en la rama `chore/agentes-programador-workflow` ([PR #1](https://github.com/ingrsuarez/drc-estudio/pull/1)). La cola de prompts de producto sigue vacía.
 
 ---
 

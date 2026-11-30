@@ -1,7 +1,7 @@
 # STATUS — DRC Estudio
 
 > Foto rápida para los agentes. El plan está en `ROADMAP.md`. El detalle técnico debería estar en `BLUEPRINT.md`, pero ese archivo todavía no existe (A definir por Rodrigo).
-> Última actualización: 2026-11-30 — **v0.2.0** en `main`. En revisión: carpeta `.agents/` (PR a `main`, sin merge). Cola de producto vacía.
+> Última actualización: 2026-11-30 — **v0.2.0** en `main`. En revisión: carpeta `.agents/` ([PR #1](https://github.com/ingrsuarez/drc-estudio/pull/1), sin merge). Cola de producto vacía.
 
 ---
 
@@ -11,7 +11,7 @@
 |---|---|
 | Versión actual | **v0.2.0** |
 | Última completada | **v0.2.0** — Conexiones del cliente |
-| En revisión | Carpeta `.agents/` — rama `chore/agentes-programador-workflow` (PR a `main`, sin merge). No es una versión de producto. |
+| En revisión | Carpeta `.agents/` — rama `chore/agentes-programador-workflow` ([PR #1](https://github.com/ingrsuarez/drc-estudio/pull/1), sin merge). No es una versión de producto. |
 | En proceso (cola de producto) | — |
 | Próxima recomendada | **v0.3.0** — Sync Labit al warehouse (todavía sin prompt) |
 | Pendientes en cola | 0 |
