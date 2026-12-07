@@ -12,18 +12,28 @@ use Carbon\Carbon;
 
 class DashboardMetricsService
 {
-    public function forDashboard(ClientDashboard $dashboard, ?Carbon $from = null, ?Carbon $to = null): array
+    public function __construct(private DashboardLayout $layout) {}
+
+    public function forDashboard(ClientDashboard $dashboard): array
     {
-        $from ??= now()->startOfMonth();
-        $to ??= now()->endOfDay();
+        $dashboard->loadMissing('definition');
+        [$from, $to] = $this->layout->bounds($dashboard);
         $clientId = $dashboard->client_id;
         $code = $dashboard->definition->code;
 
-        return match ($code) {
+        $payload = match ($code) {
             'financiero' => $this->financiero($clientId, $from, $to),
-            'impuestos' => $this->impuestos($clientId),
+            'impuestos' => $this->impuestos($clientId, $from, $to),
             default => ['widgets' => []],
         };
+
+        $keys = $this->layout->selectedKeys($dashboard);
+        $payload['widgets'] = array_values(array_filter(
+            $payload['widgets'] ?? [],
+            fn (array $widget) => in_array($widget['key'], $keys, true),
+        ));
+
+        return $payload;
     }
 
     protected function financiero(int $clientId, Carbon $from, Carbon $to): array
@@ -70,17 +80,31 @@ class DashboardMetricsService
         ];
     }
 
-    protected function impuestos(int $clientId): array
+    protected function impuestos(int $clientId, Carbon $from, Carbon $to): array
     {
+        $start = $from->toDateString();
+        $end = $to->toDateString();
+
         $pending = FactTaxObligation::forClient($clientId)
             ->where(function ($q) {
                 $q->whereNull('status')->orWhereNotIn('status', ['pagado', 'paid', 'cancelado']);
+            })
+            ->where(function ($q) use ($start, $end) {
+                $q->whereNull('due_on')
+                    ->orWhere(function ($q) use ($start, $end) {
+                        $q->whereDate('due_on', '>=', $start)
+                            ->whereDate('due_on', '<=', $end);
+                    });
             })
             ->orderBy('due_on')
             ->limit(20)
             ->get();
 
         return [
+            'period' => [
+                'from' => $start,
+                'to' => $end,
+            ],
             'widgets' => [
                 [
                     'key' => 'tax_due_total',
