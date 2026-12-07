@@ -4,6 +4,21 @@ El formato sigue versiones con fecha. Cada entrada dice qué quedó disponible y
 
 ---
 
+## [v0.5.0] — 2026-12-07 — Gráficos del tablero
+
+### Added
+
+- El estudio agrega hasta seis gráficos a un tablero: barras, líneas o torta, con una medida y una categoría.
+- El cliente los ve debajo de los números, con el período de ese tablero. No los puede cambiar.
+- Chart.js entra por Vite.
+
+### Notes
+
+- El neto bancario se parte por mes o por cuenta. No tiene contraparte.
+- No hay lienzo, filtros cruzados ni PDF.
+
+---
+
 ## [v0.4.0] — 2026-12-07 — El estudio arma el tablero
 
 ### Added
