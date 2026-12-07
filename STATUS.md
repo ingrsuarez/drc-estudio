@@ -1,7 +1,7 @@
 # STATUS — DRC Estudio
 
 > Foto rápida para los agentes. El plan está en `ROADMAP.md` y el detalle técnico en `BLUEPRINT.md`.
-> Última actualización: 2026-12-07 — **v0.4.0** en `main`. **v0.5.0** en cola.
+> Última actualización: 2026-12-07 — **v0.5.0** en `main`. La cola de prompts está vacía.
 
 ---
 
@@ -9,27 +9,24 @@
 
 | Campo | Valor |
 |---|---|
-| Versión actual | **v0.4.0** |
-| Última completada | **v0.4.0** — El estudio arma el tablero |
+| Versión actual | **v0.5.0** |
+| Última completada | **v0.5.0** — Gráficos del tablero |
 | En proceso | — |
-| Próxima recomendada | **v0.5.0** — Gráficos del tablero |
-| Pendientes en cola | 1 |
+| Próxima recomendada | **v0.6.0** — Filtros del tablero |
+| Pendientes en cola | 0 |
 | Rama de integración | `main` |
 
 ---
 
 ## Cola de prompts
 
-| Versión | Nombre | Archivo |
-|---|---|---|
-| v0.5.0 | Gráficos del tablero | `agent-bootstrap/prompts/pendientes/v0.5.0-graficos-tablero.md` |
-
-`en_proceso/` está vacío.
+No hay prompts en `pendientes/` ni en `en_proceso/`.
 
 ### Completadas
 
 | Versión | Nombre | Fecha | Notas |
 |---|---|---|---|
+| v0.5.0 | Gráficos del tablero | 2026-12-07 | Hasta seis gráficos por tablero. El cliente los ve y no los cambia. |
 | v0.4.0 | El estudio arma el tablero | 2026-12-07 | Varios tableros por cliente, con período y bloques. El cliente los ve y no los edita. |
 | v0.3.0 | Sync de la arquitectura Labit al warehouse | 2026-12-07 | Facturas, cobranzas, pagos y bancos de los últimos 30 días. El Financiero muestra el mes. |
 | v0.2.0 | Conexiones del cliente | 2026-11-27 | Alta, prueba y sync encolado. La clave no se muestra. El warehouse sigue vacío. |

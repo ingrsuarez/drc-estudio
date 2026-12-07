@@ -1,7 +1,7 @@
 # ROADMAP — DRC Estudio
 
 > Versiones planificadas, en progreso y completadas.
-> Última actualización: 2026-12-07 — **v0.4.0** en `main`. **v0.5.0** en cola.
+> Última actualización: 2026-12-07 — **v0.5.0** en `main`. La cola de prompts está vacía.
 
 ---
 
@@ -25,6 +25,7 @@ La rama de integración es `main`. La cola vive en `agent-bootstrap/prompts/`.
 | v0.2.0 | Conexiones del cliente | 2026-11-27 | El estudio carga la conexión, la prueba y encola el sync. La clave no se vuelve a mostrar. No trae datos al warehouse. |
 | v0.3.0 | Sync de la arquitectura Labit al warehouse | 2026-12-07 | Cada cliente con arquitectura Labit sincroniza por su URL y su clave. El Financiero muestra el mes, incluido hoy. |
 | v0.4.0 | El estudio arma el tablero | 2026-12-07 | Varios tableros por cliente. Período y bloques. El cliente los ve y no los edita. |
+| v0.5.0 | Gráficos del tablero | 2026-12-07 | Barras, líneas o torta. Una medida y una categoría sobre el período del tablero. |
 
 ---
 
@@ -43,9 +44,8 @@ El orden sigue las fases del producto: primero el armado de tableros, después l
 
 | Versión | Nombre | Estado | Prompt | Notas |
 |---|---|---|---|---|
-| v0.5.0 | Gráficos del tablero | 📋 En cola | `agent-bootstrap/prompts/pendientes/v0.5.0-graficos-tablero.md` | Barras, líneas o torta. Medida y categoría sobre el período del tablero. |
-| v0.6.0 | Filtros del tablero | 📋 Planificada | — | Depende de v0.4.0. Contraparte, estado y cuenta. El cliente no cambia el período por la URL. |
-| v0.7.0 | Descarga PDF | 📋 Planificada | — | Depende de v0.4.0. El mismo tablero que se ve en pantalla. |
+| v0.6.0 | Filtros del tablero | 📋 Planificada | — | Depende de v0.5.0. Contraparte, estado y cuenta. El cliente no cambia el período por la URL. |
+| v0.7.0 | Descarga PDF | 📋 Planificada | — | Depende de v0.5.0. El mismo tablero que se ve en pantalla. |
 
 ### Conectores y warehouse
 
@@ -59,9 +59,7 @@ El orden sigue las fases del producto: primero el armado de tableros, después l
 
 ## Backlog activo
 
-| Versión | Prompt | Estado |
-|---|---|---|
-| v0.5.0 | `agent-bootstrap/prompts/pendientes/v0.5.0-graficos-tablero.md` | En cola (2026-12-07) |
+No hay prompts en cola.
 
 ---
 
@@ -76,9 +74,9 @@ El orden sigue las fases del producto: primero el armado de tableros, después l
 ## Progreso general
 
 ```
-Completadas:    v0.1.0 a v0.4.0
-Cola de prompts: v0.5.0
-Siguiente:      ejecutar v0.5.0, gráficos del tablero
+Completadas:    v0.1.0 a v0.5.0
+Cola de prompts: vacía
+Siguiente:      definir v0.6.0, filtros del tablero
 ```
 
 ---
