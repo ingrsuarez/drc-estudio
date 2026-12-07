@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\ClientController;
 use App\Http\Controllers\Admin\ConnectionController;
+use App\Http\Controllers\Admin\DashboardChartController;
 use App\Http\Controllers\Admin\EntitlementController;
 use App\Http\Controllers\ClientDashboardController;
 use App\Http\Controllers\HomeDashboardController;
@@ -32,6 +33,12 @@ Route::middleware(['auth'])->group(function () {
                 ->name('dashboards.edit');
             Route::put('clients/{client}/dashboards/{dashboard}', [EntitlementController::class, 'update'])
                 ->name('dashboards.update');
+            Route::post('clients/{client}/dashboards/{dashboard}/charts', [DashboardChartController::class, 'store'])
+                ->name('dashboards.charts.store');
+            Route::put('clients/{client}/dashboards/{dashboard}/charts/{chart}', [DashboardChartController::class, 'update'])
+                ->name('dashboards.charts.update');
+            Route::delete('clients/{client}/dashboards/{dashboard}/charts/{chart}', [DashboardChartController::class, 'destroy'])
+                ->name('dashboards.charts.destroy');
         });
 
         Route::middleware(['permission:connections.manage'])->scopeBindings()->group(function () {
