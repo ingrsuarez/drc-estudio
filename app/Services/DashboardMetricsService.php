@@ -28,24 +28,32 @@ class DashboardMetricsService
 
     protected function financiero(int $clientId, Carbon $from, Carbon $to): array
     {
+        $start = $from->toDateString();
+        $end = $to->toDateString();
+
         $sales = (float) FactInvoice::forClient($clientId)
-            ->whereBetween('issued_on', [$from->toDateString(), $to->toDateString()])
+            ->whereDate('issued_on', '>=', $start)
+            ->whereDate('issued_on', '<=', $end)
             ->sum('total');
 
         $collections = (float) FactCollection::forClient($clientId)
-            ->whereBetween('collected_on', [$from->toDateString(), $to->toDateString()])
+            ->whereDate('collected_on', '>=', $start)
+            ->whereDate('collected_on', '<=', $end)
             ->sum('amount');
 
         $payments = (float) FactPayment::forClient($clientId)
-            ->whereBetween('paid_on', [$from->toDateString(), $to->toDateString()])
+            ->whereDate('paid_on', '>=', $start)
+            ->whereDate('paid_on', '<=', $end)
             ->sum('amount');
 
         $debit = (float) FactBankMovement::forClient($clientId)
-            ->whereBetween('moved_on', [$from->toDateString(), $to->toDateString()])
+            ->whereDate('moved_on', '>=', $start)
+            ->whereDate('moved_on', '<=', $end)
             ->sum('debit');
 
         $credit = (float) FactBankMovement::forClient($clientId)
-            ->whereBetween('moved_on', [$from->toDateString(), $to->toDateString()])
+            ->whereDate('moved_on', '>=', $start)
+            ->whereDate('moved_on', '<=', $end)
             ->sum('credit');
 
         return [

@@ -4,6 +4,22 @@ El formato sigue versiones con fecha. Cada entrada dice qué quedó disponible y
 
 ---
 
+## [v0.3.0] — 2026-12-07 — Sync de la arquitectura Labit al warehouse
+
+### Added
+
+- Una conexión `labit` trae facturas, cobranzas, pagos y movimientos bancarios de los últimos 30 días y los guarda en el warehouse.
+- Cada cliente usa su propia URL y su propia clave. El mismo id externo no mezcla filas de dos clientes.
+- Volver a sincronizar actualiza el comprobante. Lo que quedó fuera de la ventana no se borra.
+- El tablero Financiero muestra esos totales del mes, incluido el día de hoy.
+
+### Notes
+
+- El API público de Labit todavía no publica `/api/v1/finance/*`. Hasta que la instancia lo sirva, Sincronizar queda en error y nombra el path. Un 404 de `/api/v1/health` sigue contando como host alcanzable.
+- No hay migración, cron ni conector nuevo. La clave no se escribe en el log ni en `last_error`.
+
+---
+
 ## [v0.2.0] — 2026-11-27 — Conexiones del cliente
 
 ### Added
