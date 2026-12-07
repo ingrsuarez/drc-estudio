@@ -69,6 +69,18 @@
                 @endif
             @endforeach
 
+            @if (!empty($metrics['charts']))
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    @foreach ($metrics['charts'] as $chart)
+                        <div class="bg-white shadow-sm rounded-lg p-6">
+                            <h3 class="font-semibold text-gray-900">{{ $chart['title'] }}</h3>
+                            <canvas class="mt-4" data-chart="chart-data-{{ $chart['id'] }}" data-type="{{ $chart['type'] }}" data-title="{{ $chart['title'] }}"></canvas>
+                            <script type="application/json" id="chart-data-{{ $chart['id'] }}">@json(['labels' => $chart['labels'], 'values' => $chart['values']])</script>
+                        </div>
+                    @endforeach
+                </div>
+            @endif
+
             @if (collect($metrics['widgets'])->every(fn ($w) => ($w['value'] ?? null) === 0.0 || ($w['value'] ?? null) === 0))
                 <div class="bg-amber-50 text-amber-900 rounded-lg p-4 text-sm">
                     Todavía no hay hechos sincronizados para este cliente. Los KPIs se llenarán cuando el conector ERP/ARCA haga sync.

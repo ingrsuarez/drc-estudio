@@ -62,6 +62,73 @@
                     <a href="{{ route('admin.entitlements.index', $client) }}" class="text-sm text-gray-600 hover:underline">Volver</a>
                 </div>
             </form>
+
+            <section class="bg-white shadow-sm rounded-lg p-6 mt-6 space-y-6">
+                @if (session('status'))
+                    <div class="rounded-md bg-green-50 p-4 text-green-800">{{ session('status') }}</div>
+                @endif
+
+                <h3 class="font-semibold text-gray-900">Gráficos</h3>
+                <x-input-error class="mt-2" :messages="$errors->chart->get('title')" />
+                <x-input-error class="mt-2" :messages="$errors->chart->get('category')" />
+
+                @forelse ($dashboard->layout['charts'] ?? [] as $chart)
+                    <form method="POST" action="{{ route('admin.dashboards.charts.update', [$client, $dashboard, $chart['id']]) }}" class="border rounded-md p-4 space-y-3">
+                        @csrf
+                        @method('PUT')
+                        @include('admin.dashboards._chart_fields', ['chart' => $chart])
+                        <div class="flex items-center gap-4">
+                            <x-primary-button>Guardar gráfico</x-primary-button>
+                        </div>
+                    </form>
+                    <form method="POST" action="{{ route('admin.dashboards.charts.destroy', [$client, $dashboard, $chart['id']]) }}">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" class="text-sm text-red-600 hover:underline">Quitar</button>
+                    </form>
+                @empty
+                    <p class="text-sm text-gray-500">Este tablero todavía no tiene gráficos.</p>
+                @endforelse
+
+                <form method="POST" action="{{ route('admin.dashboards.charts.store', [$client, $dashboard]) }}" class="border rounded-md p-4 space-y-3">
+                    @csrf
+                    <p class="text-sm font-medium text-gray-700">Agregar gráfico</p>
+                    @include('admin.dashboards._chart_fields', ['chart' => null])
+                    <x-primary-button>Agregar</x-primary-button>
+                </form>
+            </section>
         </div>
     </div>
+
+    <script>
+        function syncChartCategories(form) {
+            const measure = form.querySelector('.chart-measure');
+            const category = form.querySelector('.chart-category');
+            const option = measure.options[measure.selectedIndex];
+            const categories = JSON.parse(option.dataset.categories || '{}');
+            const selected = category.dataset.selected || category.value;
+            category.innerHTML = '';
+            Object.entries(categories).forEach(([value, label]) => {
+                const item = document.createElement('option');
+                item.value = value;
+                item.textContent = label;
+                category.appendChild(item);
+            });
+            if (categories[selected]) {
+                category.value = selected;
+            }
+        }
+
+        document.querySelectorAll('form').forEach((form) => {
+            const measure = form.querySelector('.chart-measure');
+            if (!measure) {
+                return;
+            }
+            syncChartCategories(form);
+            measure.addEventListener('change', () => {
+                form.querySelector('.chart-category').dataset.selected = '';
+                syncChartCategories(form);
+            });
+        });
+    </script>
 </x-app-layout>

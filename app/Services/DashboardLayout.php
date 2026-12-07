@@ -14,6 +14,43 @@ class DashboardLayout
         'custom' => 'Rango',
     ];
 
+    /** @var array<string, string> */
+    public const CHART_TYPES = [
+        'bar' => 'Barras',
+        'line' => 'Líneas',
+        'pie' => 'Torta',
+    ];
+
+    /**
+     * @var array<string, array<string, array{label: string, categories: array<string, string>}>>
+     */
+    public const CHARTS = [
+        'financiero' => [
+            'sales_total' => [
+                'label' => 'Ventas',
+                'categories' => ['month' => 'Mes', 'counterparty' => 'Contraparte'],
+            ],
+            'collections_total' => [
+                'label' => 'Cobranzas',
+                'categories' => ['month' => 'Mes', 'counterparty' => 'Contraparte'],
+            ],
+            'payments_total' => [
+                'label' => 'Pagos',
+                'categories' => ['month' => 'Mes', 'counterparty' => 'Contraparte'],
+            ],
+            'bank_net' => [
+                'label' => 'Neto bancario',
+                'categories' => ['month' => 'Mes', 'account' => 'Cuenta'],
+            ],
+        ],
+        'impuestos' => [
+            'tax_amount' => [
+                'label' => 'Importe de obligaciones',
+                'categories' => ['tax_code' => 'Impuesto', 'status' => 'Estado'],
+            ],
+        ],
+    ];
+
     /** @var array<string, array<string, string>> */
     public const WIDGETS = [
         'financiero' => [
@@ -27,6 +64,14 @@ class DashboardLayout
             'tax_obligations' => 'Vencimientos',
         ],
     ];
+
+    /**
+     * @return array<string, array{label: string, categories: array<string, string>}>
+     */
+    public function chartMeasures(?string $code): array
+    {
+        return self::CHARTS[$code] ?? [];
+    }
 
     /** @return array<string, string> */
     public function widgetsFor(?string $code): array

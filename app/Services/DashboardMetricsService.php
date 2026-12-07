@@ -12,7 +12,10 @@ use Carbon\Carbon;
 
 class DashboardMetricsService
 {
-    public function __construct(private DashboardLayout $layout) {}
+    public function __construct(
+        private DashboardLayout $layout,
+        private DashboardChartSeries $series,
+    ) {}
 
     public function forDashboard(ClientDashboard $dashboard): array
     {
@@ -32,8 +35,47 @@ class DashboardMetricsService
             $payload['widgets'] ?? [],
             fn (array $widget) => in_array($widget['key'], $keys, true),
         ));
+        $payload['charts'] = $this->charts($dashboard, $from, $to);
 
         return $payload;
+    }
+
+    /**
+     * @return list<array{id: string, title: string, type: string, labels: list<string>, values: list<float>}>
+     */
+    protected function charts(ClientDashboard $dashboard, Carbon $from, Carbon $to): array
+    {
+        $stored = $dashboard->layout['charts'] ?? [];
+
+        if (! is_array($stored)) {
+            return [];
+        }
+
+        $charts = [];
+
+        foreach ($stored as $chart) {
+            if (! is_array($chart)) {
+                continue;
+            }
+
+            $points = $this->series->points(
+                $dashboard->client_id,
+                (string) ($chart['measure'] ?? ''),
+                (string) ($chart['category'] ?? ''),
+                $from,
+                $to,
+            );
+
+            $charts[] = [
+                'id' => (string) ($chart['id'] ?? ''),
+                'title' => (string) ($chart['title'] ?? ''),
+                'type' => (string) ($chart['type'] ?? 'bar'),
+                'labels' => array_column($points, 'label'),
+                'values' => array_column($points, 'value'),
+            ];
+        }
+
+        return $charts;
     }
 
     protected function financiero(int $clientId, Carbon $from, Carbon $to): array
