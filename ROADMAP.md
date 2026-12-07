@@ -1,7 +1,7 @@
 # ROADMAP — DRC Estudio
 
 > Versiones planificadas, en progreso y completadas.
-> Última actualización: 2026-11-27 — **v0.2.0** lista para mergear a `main`. La cola de prompts queda vacía.
+> Última actualización: 2026-12-07 — **v0.3.0** en `main`. La cola de prompts queda vacía.
 
 ---
 
@@ -23,6 +23,7 @@ La rama de integración es `main`. La cola vive en `agent-bootstrap/prompts/`.
 |---|---|---|---|
 | v0.1.0 | Plataforma base | 2026-11-25 | Auth, roles, clientes, entitlements, shell de tableros, warehouse y contrato de conectores. El pull de Labit todavía no persiste hechos. |
 | v0.2.0 | Conexiones del cliente | 2026-11-27 | El estudio carga la conexión, la prueba y encola el sync. La clave no se vuelve a mostrar. No trae datos al warehouse. |
+| v0.3.0 | Sync de la arquitectura Labit al warehouse | 2026-12-07 | Cada cliente con arquitectura Labit sincroniza por su URL y su clave. El Financiero muestra el mes, incluido hoy. |
 
 ---
 
@@ -35,14 +36,13 @@ La rama de integración es `main`. La cola vive en `agent-bootstrap/prompts/`.
 
 ## Planificado
 
-El orden sigue las fases del producto: primero datos reales desde Labit, después el resto de los orígenes, al final la edición de tableros.
+El orden sigue las fases del producto: primero los datos de los clientes con arquitectura Labit, después el resto de los orígenes, al final la edición de tableros.
 
 ### Conectores y warehouse
 
 | Versión | Nombre | Estado | Prompt | Notas |
 |---|---|---|---|---|
-| v0.3.0 | Sync Labit al warehouse | 📋 Planificada | — | `LabitConnector::pull` hoy devuelve vacío. Tiene que traer facturas, cobranzas, pagos y movimientos bancarios y hacer upsert por `client_id + source + external_id`. |
-| v0.4.0 | Conector Bejerman | 📋 Planificada | — | Depende de v0.3.0. Mismo contrato `ErpConnector` y las mismas tablas `fact_*`. |
+| v0.4.0 | Conector Bejerman | 📋 Planificada | — | Depende de v0.3.0. Mismo contrato `ErpConnector` y la misma escritura al warehouse. |
 | v0.5.0 | Conector Tango | 📋 Planificada | — | Depende de v0.3.0. Puede ir en paralelo con v0.4.0 una vez que el upsert de Labit esté cerrado. |
 | v0.6.0 | Conector ARCA | 📋 Planificada | — | Depende de v0.3.0. Alimenta `fact_tax_obligations` para el tablero Impuestos. |
 
@@ -58,7 +58,7 @@ El orden sigue las fases del producto: primero datos reales desde Labit, despué
 
 No hay prompts en `agent-bootstrap/prompts/pendientes/`.
 
-La próxima a definir es **v0.3.0 — Sync Labit al warehouse**.
+La próxima a definir es **v0.4.0 — Conector Bejerman**.
 
 ---
 
