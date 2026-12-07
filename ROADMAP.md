@@ -1,7 +1,7 @@
 # ROADMAP — DRC Estudio
 
 > Versiones planificadas, en progreso y completadas.
-> Última actualización: 2026-12-07 — **v0.3.0** en `main`. La cola de prompts queda vacía.
+> Última actualización: 2026-12-07 — **v0.4.0** en `main`. **v0.5.0** en cola.
 
 ---
 
@@ -24,6 +24,7 @@ La rama de integración es `main`. La cola vive en `agent-bootstrap/prompts/`.
 | v0.1.0 | Plataforma base | 2026-11-25 | Auth, roles, clientes, entitlements, shell de tableros, warehouse y contrato de conectores. El pull de Labit todavía no persiste hechos. |
 | v0.2.0 | Conexiones del cliente | 2026-11-27 | El estudio carga la conexión, la prueba y encola el sync. La clave no se vuelve a mostrar. No trae datos al warehouse. |
 | v0.3.0 | Sync de la arquitectura Labit al warehouse | 2026-12-07 | Cada cliente con arquitectura Labit sincroniza por su URL y su clave. El Financiero muestra el mes, incluido hoy. |
+| v0.4.0 | El estudio arma el tablero | 2026-12-07 | Varios tableros por cliente. Período y bloques. El cliente los ve y no los edita. |
 
 ---
 
@@ -36,29 +37,31 @@ La rama de integración es `main`. La cola vive en `agent-bootstrap/prompts/`.
 
 ## Planificado
 
-El orden sigue las fases del producto: primero los datos de los clientes con arquitectura Labit, después el resto de los orígenes, al final la edición de tableros.
-
-### Conectores y warehouse
-
-| Versión | Nombre | Estado | Prompt | Notas |
-|---|---|---|---|---|
-| v0.4.0 | Conector Bejerman | 📋 Planificada | — | Depende de v0.3.0. Mismo contrato `ErpConnector` y la misma escritura al warehouse. |
-| v0.5.0 | Conector Tango | 📋 Planificada | — | Depende de v0.3.0. Puede ir en paralelo con v0.4.0 una vez que el upsert de Labit esté cerrado. |
-| v0.6.0 | Conector ARCA | 📋 Planificada | — | Depende de v0.3.0. Alimenta `fact_tax_obligations` para el tablero Impuestos. |
+El orden sigue las fases del producto: primero el armado de tableros, después los gráficos, y más adelante el resto de los orígenes.
 
 ### Tableros
 
 | Versión | Nombre | Estado | Prompt | Notas |
 |---|---|---|---|---|
-| v0.7.0 | Editor de widgets | 📋 Planificada | — | Depende de v0.3.0. Hoy el layout sale de `dashboard_definitions.layout` y el render es fijo en `dashboards/show`. Esta versión permite override por cliente. |
+| v0.5.0 | Gráficos del tablero | 📋 En cola | `agent-bootstrap/prompts/pendientes/v0.5.0-graficos-tablero.md` | Barras, líneas o torta. Medida y categoría sobre el período del tablero. |
+| v0.6.0 | Filtros del tablero | 📋 Planificada | — | Depende de v0.4.0. Contraparte, estado y cuenta. El cliente no cambia el período por la URL. |
+| v0.7.0 | Descarga PDF | 📋 Planificada | — | Depende de v0.4.0. El mismo tablero que se ve en pantalla. |
+
+### Conectores y warehouse
+
+| Versión | Nombre | Estado | Prompt | Notas |
+|---|---|---|---|---|
+| v0.8.0 | Conector Bejerman | 📋 Planificada | — | Mismo contrato `ErpConnector` y la misma escritura al warehouse. |
+| v0.9.0 | Conector Tango | 📋 Planificada | — | Puede ir en paralelo con v0.8.0. |
+| v0.10.0 | Conector ARCA | 📋 Planificada | — | Alimenta `fact_tax_obligations` para el tablero Impositivo. |
 
 ---
 
 ## Backlog activo
 
-No hay prompts en `agent-bootstrap/prompts/pendientes/`.
-
-La próxima a definir es **v0.4.0 — Conector Bejerman**.
+| Versión | Prompt | Estado |
+|---|---|---|
+| v0.5.0 | `agent-bootstrap/prompts/pendientes/v0.5.0-graficos-tablero.md` | En cola (2026-12-07) |
 
 ---
 
@@ -66,17 +69,16 @@ La próxima a definir es **v0.4.0 — Conector Bejerman**.
 
 - Programación del sync (cron o schedule) además del disparo manual
 - Alta de usuarios del cliente desde el estudio (`users.manage` existe y no tiene pantalla)
-- Filtro de período en el tablero financiero (hoy es el mes en curso)
-- Más plantillas además de Financiero e Impuestos
+- Más plantillas además de Financiero e Impositivo
 
 ---
 
 ## Progreso general
 
 ```
-Completadas:    v0.1.0 y v0.2.0
-Cola de prompts: vacía
-Siguiente:      definir el prompt de v0.3.0, sync Labit al warehouse
+Completadas:    v0.1.0 a v0.4.0
+Cola de prompts: v0.5.0
+Siguiente:      ejecutar v0.5.0, gráficos del tablero
 ```
 
 ---
