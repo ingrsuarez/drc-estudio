@@ -27,6 +27,13 @@ Route::middleware(['auth'])->group(function () {
         Route::patch('entitlements/{entitlement}/toggle', [EntitlementController::class, 'toggle'])
             ->name('entitlements.toggle');
 
+        Route::scopeBindings()->group(function () {
+            Route::get('clients/{client}/dashboards/{dashboard}/edit', [EntitlementController::class, 'edit'])
+                ->name('dashboards.edit');
+            Route::put('clients/{client}/dashboards/{dashboard}', [EntitlementController::class, 'update'])
+                ->name('dashboards.update');
+        });
+
         Route::middleware(['permission:connections.manage'])->scopeBindings()->group(function () {
             Route::get('clients/{client}/connections', [ConnectionController::class, 'index'])
                 ->name('connections.index');

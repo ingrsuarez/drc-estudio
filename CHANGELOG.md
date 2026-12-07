@@ -4,6 +4,22 @@ El formato sigue versiones con fecha. Cada entrada dice qué quedó disponible y
 
 ---
 
+## [v0.4.0] — 2026-12-07 — El estudio arma el tablero
+
+### Added
+
+- El estudio crea varios tableros por cliente, del mismo tipo o de otro.
+- Cada tablero guarda el título, el período (mes en curso, mes anterior o un rango) y los bloques que se ven.
+- El cliente abre los suyos con ese período y esos bloques. No los edita.
+
+### Notes
+
+- Hay una migración que suelta la unicidad de cliente + plantilla.
+- Un tablero viejo, sin layout, sigue mostrando todos los bloques del mes en curso.
+- No hay gráficos, filtros extra ni PDF.
+
+---
+
 ## [v0.3.0] — 2026-12-07 — Sync de la arquitectura Labit al warehouse
 
 ### Added
