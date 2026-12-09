@@ -2,7 +2,10 @@
     <x-slot name="header">
         <div class="flex items-center justify-between gap-4">
             <h2 class="font-semibold text-xl text-gray-800 leading-tight">{{ $dashboard->title }}</h2>
-            <a href="{{ route('dashboard') }}" class="text-sm text-indigo-600 hover:underline">Volver</a>
+            <div class="flex items-center gap-4">
+                <a href="{{ route('dashboards.pdf', $dashboard) }}" class="text-sm text-indigo-600 hover:underline">Descargar PDF</a>
+                <a href="{{ route('dashboard') }}" class="text-sm text-indigo-600 hover:underline">Volver</a>
+            </div>
         </div>
     </x-slot>
 
