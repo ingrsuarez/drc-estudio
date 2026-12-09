@@ -4,6 +4,20 @@ El formato sigue versiones con fecha. Cada entrada dice qué quedó disponible y
 
 ---
 
+## [v0.8.0] — 2026-12-09 — API de agentes
+
+### Added
+
+- El propietario crea un usuario agente, le asigna permisos y le entrega un token.
+- Con ese token el agente lee sus clientes y los tableros que el permiso habilita.
+
+### Notes
+
+- El token se muestra una sola vez. Uno nuevo invalida el anterior.
+- La API no crea tableros ni sincroniza. Bejerman pasa a v0.9.0.
+
+---
+
 ## [v0.7.0] — 2026-12-09 — Descarga PDF
 
 ### Added

@@ -34,10 +34,15 @@ new class extends Component
                         Inicio
                     </x-nav-link>
                     @hasanyrole('super_admin|analyst')
-                        <x-nav-link :href="route('admin.clients.index')" :active="request()->routeIs('admin.*')" wire:navigate>
+                        <x-nav-link :href="route('admin.clients.index')" :active="request()->routeIs('admin.clients.*')" wire:navigate>
                             Clientes
                         </x-nav-link>
                     @endhasanyrole
+                    @role('super_admin')
+                        <x-nav-link :href="route('admin.agents.index')" :active="request()->routeIs('admin.agents.*')" wire:navigate>
+                            Agentes
+                        </x-nav-link>
+                    @endrole
                 </div>
             </div>
 
@@ -90,10 +95,15 @@ new class extends Component
                 Inicio
             </x-responsive-nav-link>
             @hasanyrole('super_admin|analyst')
-                <x-responsive-nav-link :href="route('admin.clients.index')" :active="request()->routeIs('admin.*')" wire:navigate>
+                <x-responsive-nav-link :href="route('admin.clients.index')" :active="request()->routeIs('admin.clients.*')" wire:navigate>
                     Clientes
                 </x-responsive-nav-link>
             @endhasanyrole
+            @role('super_admin')
+                <x-responsive-nav-link :href="route('admin.agents.index')" :active="request()->routeIs('admin.agents.*')" wire:navigate>
+                    Agentes
+                </x-responsive-nav-link>
+            @endrole
         </div>
 
         <!-- Responsive Settings Options -->

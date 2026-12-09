@@ -13,6 +13,12 @@ class HomeDashboardController extends Controller
     {
         $user = $request->user();
 
+        if ($user->hasRole('agent') && $user->isStudioUser()) {
+            return view('dashboard', [
+                'mode' => 'agent',
+            ]);
+        }
+
         if ($user->isStudioUser()) {
             return view('dashboard', [
                 'clientsCount' => Client::count(),
