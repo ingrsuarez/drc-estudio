@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\AgentController;
 use App\Http\Controllers\Admin\ClientController;
 use App\Http\Controllers\Admin\ConnectionController;
 use App\Http\Controllers\Admin\DashboardChartController;
@@ -41,6 +42,12 @@ Route::middleware(['auth'])->group(function () {
                 ->name('dashboards.charts.update');
             Route::delete('clients/{client}/dashboards/{dashboard}/charts/{chart}', [DashboardChartController::class, 'destroy'])
                 ->name('dashboards.charts.destroy');
+        });
+
+        Route::middleware('role:super_admin')->group(function () {
+            Route::get('agents', [AgentController::class, 'index'])->name('agents.index');
+            Route::post('agents', [AgentController::class, 'store'])->name('agents.store');
+            Route::post('agents/{agent}/token', [AgentController::class, 'token'])->name('agents.token');
         });
 
         Route::middleware(['permission:connections.manage'])->scopeBindings()->group(function () {

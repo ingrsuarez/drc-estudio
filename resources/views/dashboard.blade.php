@@ -1,7 +1,7 @@
 <x-app-layout>
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ $mode === 'studio' ? 'Panel del estudio' : 'Mis tableros' }}
+            {{ $mode === 'studio' ? 'Panel del estudio' : ($mode === 'agent' ? 'Acceso de agente' : 'Mis tableros') }}
         </h2>
     </x-slot>
 
@@ -11,7 +11,11 @@
                 <div class="rounded-md bg-green-50 p-4 text-green-800">{{ session('status') }}</div>
             @endif
 
-            @if ($mode === 'studio')
+            @if ($mode === 'agent')
+                <div class="bg-white shadow-sm rounded-lg p-6">
+                    <p class="text-gray-700">Este usuario entra por la API, con los permisos que le asignó el estudio.</p>
+                </div>
+            @elseif ($mode === 'studio')
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div class="bg-white shadow-sm rounded-lg p-6">
                         <p class="text-sm text-gray-500">Clientes</p>

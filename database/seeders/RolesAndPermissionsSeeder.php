@@ -45,5 +45,6 @@ class RolesAndPermissionsSeeder extends Seeder
             'dashboard.financiero.view',
             'dashboard.impuestos.view',
         ]);
+        Role::findOrCreate('agent');
     }
 }
