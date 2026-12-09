@@ -1,7 +1,7 @@
 # ROADMAP — DRC Estudio
 
 > Versiones planificadas, en progreso y completadas.
-> Última actualización: 2026-12-08 — **v0.6.0** en `main`. La cola de prompts está vacía.
+> Última actualización: 2026-12-09 — **v0.7.0** en `main`. La cola de prompts está vacía.
 
 ---
 
@@ -27,6 +27,7 @@ La rama de integración es `main`. La cola vive en `agent-bootstrap/prompts/`.
 | v0.4.0 | El estudio arma el tablero | 2026-12-07 | Varios tableros por cliente. Período y bloques. El cliente los ve y no los edita. |
 | v0.5.0 | Gráficos del tablero | 2026-12-07 | Barras, líneas o torta. Una medida y una categoría sobre el período del tablero. |
 | v0.6.0 | Filtros del tablero | 2026-12-08 | Contraparte, estado y cuenta guardados en el tablero. La URL no cambia el período ni los filtros. |
+| v0.7.0 | Descarga PDF | 2026-12-09 | El mismo tablero en PDF. Cada gráfico sale como tabla de etiqueta y valor. |
 
 ---
 
@@ -40,12 +41,6 @@ La rama de integración es `main`. La cola vive en `agent-bootstrap/prompts/`.
 ## Planificado
 
 El orden sigue las fases del producto: primero el armado de tableros, después los gráficos, y más adelante el resto de los orígenes.
-
-### Tableros
-
-| Versión | Nombre | Estado | Prompt | Notas |
-|---|---|---|---|---|
-| v0.7.0 | Descarga PDF | 📋 Planificada | — | Depende de v0.6.0. El mismo tablero que se ve en pantalla, con números, gráficos y filtros. |
 
 ### Conectores y warehouse
 
@@ -75,9 +70,9 @@ No hay prompts en cola.
 ## Progreso general
 
 ```
-Completadas:    v0.1.0 a v0.6.0
+Completadas:    v0.1.0 a v0.7.0
 Cola de prompts: vacía
-Siguiente:      definir v0.7.0, descarga PDF
+Siguiente:      definir v0.8.0, conector Bejerman
 ```
 
 ---

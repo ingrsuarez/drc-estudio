@@ -1,7 +1,7 @@
 # STATUS — DRC Estudio
 
 > Foto rápida para los agentes. El plan está en `ROADMAP.md` y el detalle técnico en `BLUEPRINT.md`.
-> Última actualización: 2026-12-08 — **v0.6.0** en `main`. La cola de prompts está vacía.
+> Última actualización: 2026-12-09 — **v0.7.0** en `main`. La cola de prompts está vacía.
 
 ---
 
@@ -9,10 +9,10 @@
 
 | Campo | Valor |
 |---|---|
-| Versión actual | **v0.6.0** |
-| Última completada | **v0.6.0** — Filtros del tablero |
+| Versión actual | **v0.7.0** |
+| Última completada | **v0.7.0** — Descarga PDF |
 | En proceso | — |
-| Próxima recomendada | **v0.7.0** — Descarga PDF |
+| Próxima recomendada | **v0.8.0** — Conector Bejerman |
 | Pendientes en cola | 0 |
 | Rama de integración | `main` |
 
@@ -26,6 +26,7 @@ No hay prompts en `pendientes/` ni en `en_proceso/`.
 
 | Versión | Nombre | Fecha | Notas |
 |---|---|---|---|
+| v0.7.0 | Descarga PDF | 2026-12-09 | El mismo tablero en PDF: período, filtros, números y puntos de cada gráfico. |
 | v0.6.0 | Filtros del tablero | 2026-12-08 | Contraparte, estado y cuenta. El cliente ve el resultado y la URL no lo cambia. |
 | v0.5.0 | Gráficos del tablero | 2026-12-07 | Hasta seis gráficos por tablero. El cliente los ve y no los cambia. |
 | v0.4.0 | El estudio arma el tablero | 2026-12-07 | Varios tableros por cliente, con período y bloques. El cliente los ve y no los edita. |
