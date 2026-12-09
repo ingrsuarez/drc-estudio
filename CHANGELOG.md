@@ -4,6 +4,20 @@ El formato sigue versiones con fecha. Cada entrada dice qué quedó disponible y
 
 ---
 
+## [v0.7.0] — 2026-12-09 — Descarga PDF
+
+### Added
+
+- Quien ve un tablero puede descargarlo en PDF.
+- El archivo trae el período, los filtros, los números y los puntos de cada gráfico.
+
+### Notes
+
+- El PDF no redibuja Chart.js. Cada gráfico sale como tabla.
+- La URL no cambia el contenido.
+
+---
+
 ## [v0.6.0] — 2026-12-08 — Filtros del tablero
 
 ### Added

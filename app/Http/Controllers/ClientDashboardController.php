@@ -4,13 +4,41 @@ namespace App\Http\Controllers;
 
 use App\Models\ClientDashboard;
 use App\Services\DashboardMetricsService;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
+use Illuminate\Support\Str;
 use Illuminate\View\View;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 
 class ClientDashboardController extends Controller
 {
     public function show(Request $request, ClientDashboard $dashboard, DashboardMetricsService $metrics): View
+    {
+        $this->ensureVisible($request, $dashboard);
+
+        return view('dashboards.show', [
+            'dashboard' => $dashboard,
+            'metrics' => $metrics->forDashboard($dashboard),
+        ]);
+    }
+
+    public function pdf(Request $request, ClientDashboard $dashboard, DashboardMetricsService $metrics): Response
+    {
+        $this->ensureVisible($request, $dashboard);
+
+        $document = Pdf::loadView('dashboards.pdf', [
+            'dashboard' => $dashboard,
+            'metrics' => $metrics->forDashboard($dashboard),
+        ])->setPaper('a4');
+
+        $name = Str::slug($dashboard->title);
+        $name = $name !== '' ? $name : 'tablero';
+
+        return $document->download($name.'.pdf');
+    }
+
+    private function ensureVisible(Request $request, ClientDashboard $dashboard): void
     {
         $user = $request->user();
         $dashboard->load(['definition', 'entitlement', 'client']);
@@ -27,12 +55,5 @@ class ClientDashboardController extends Controller
         if (! $user->can($permission)) {
             throw new AccessDeniedHttpException('Tu rol no incluye este tablero.');
         }
-
-        $data = $metrics->forDashboard($dashboard);
-
-        return view('dashboards.show', [
-            'dashboard' => $dashboard,
-            'metrics' => $data,
-        ]);
     }
 }

@@ -17,6 +17,8 @@ Route::middleware(['auth'])->group(function () {
 
     Route::get('/tableros/{dashboard}', [ClientDashboardController::class, 'show'])
         ->name('dashboards.show');
+    Route::get('/tableros/{dashboard}/pdf', [ClientDashboardController::class, 'pdf'])
+        ->name('dashboards.pdf');
 
     Route::middleware(['role:super_admin|analyst'])->prefix('admin')->name('admin.')->group(function () {
         Route::resource('clients', ClientController::class)->except(['show', 'destroy']);
