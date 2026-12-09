@@ -4,6 +4,21 @@ El formato sigue versiones con fecha. Cada entrada dice qué quedó disponible y
 
 ---
 
+## [v0.6.0] — 2026-12-08 — Filtros del tablero
+
+### Added
+
+- El estudio guarda contraparte, estado y cuenta en el tablero.
+- Esos valores achican los números y los gráficos que corresponden. El cliente ve el resultado.
+- La URL no cambia el período ni los filtros.
+
+### Notes
+
+- Un filtro que no aplica a un bloque lo deja como está.
+- No hay filtros cruzados ni PDF.
+
+---
+
 ## [v0.5.0] — 2026-12-07 — Gráficos del tablero
 
 ### Added

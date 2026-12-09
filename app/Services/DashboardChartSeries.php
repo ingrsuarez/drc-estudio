@@ -12,14 +12,17 @@ use Illuminate\Support\Collection;
 
 class DashboardChartSeries
 {
+    public function __construct(private DashboardFilter $filters) {}
+
     /**
+     * @param  array<string, string>  $filters
      * @return list<array{label: string, value: float}>
      */
-    public function points(int $clientId, string $measure, string $category, Carbon $from, Carbon $to): array
+    public function points(int $clientId, string $measure, string $category, Carbon $from, Carbon $to, array $filters = []): array
     {
         $start = $from->toDateString();
         $end = $to->toDateString();
-        $rows = $this->rows($clientId, $measure, $start, $end);
+        $rows = $this->rows($clientId, $measure, $start, $end, $filters);
         $totals = [];
 
         foreach ($rows as $row) {
@@ -46,27 +49,24 @@ class DashboardChartSeries
     }
 
     /**
+     * @param  array<string, string>  $filters
      * @return Collection<int, FactInvoice|FactCollection|FactPayment|FactBankMovement|FactTaxObligation>
      */
-    private function rows(int $clientId, string $measure, string $start, string $end): Collection
+    private function rows(int $clientId, string $measure, string $start, string $end, array $filters): Collection
     {
-        return match ($measure) {
+        $query = match ($measure) {
             'sales_total' => FactInvoice::forClient($clientId)
                 ->whereDate('issued_on', '>=', $start)
-                ->whereDate('issued_on', '<=', $end)
-                ->get(),
+                ->whereDate('issued_on', '<=', $end),
             'collections_total' => FactCollection::forClient($clientId)
                 ->whereDate('collected_on', '>=', $start)
-                ->whereDate('collected_on', '<=', $end)
-                ->get(),
+                ->whereDate('collected_on', '<=', $end),
             'payments_total' => FactPayment::forClient($clientId)
                 ->whereDate('paid_on', '>=', $start)
-                ->whereDate('paid_on', '<=', $end)
-                ->get(),
+                ->whereDate('paid_on', '<=', $end),
             'bank_net' => FactBankMovement::forClient($clientId)
                 ->whereDate('moved_on', '>=', $start)
-                ->whereDate('moved_on', '<=', $end)
-                ->get(),
+                ->whereDate('moved_on', '<=', $end),
             'tax_amount' => FactTaxObligation::forClient($clientId)
                 ->where(function ($query) use ($start, $end) {
                     $query->whereNull('due_on')
@@ -74,9 +74,28 @@ class DashboardChartSeries
                             $query->whereDate('due_on', '>=', $start)
                                 ->whereDate('due_on', '<=', $end);
                         });
-                })
-                ->get(),
-            default => collect(),
+                }),
+            default => null,
+        };
+
+        if ($query === null) {
+            return collect();
+        }
+
+        return $this->filters->restrict($query, $filters, $this->columns($measure))->get();
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    private function columns(string $measure): array
+    {
+        return match ($measure) {
+            'sales_total' => ['counterparty' => 'counterparty_name', 'status' => 'status'],
+            'collections_total', 'payments_total' => ['counterparty' => 'counterparty_name'],
+            'bank_net' => ['account' => 'account_name'],
+            'tax_amount' => ['status' => 'status'],
+            default => [],
         };
     }
 

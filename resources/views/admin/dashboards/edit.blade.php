@@ -57,6 +57,27 @@
                     <x-input-error class="mt-2" :messages="$errors->get('widgets.*')" />
                 </fieldset>
 
+                @if (!empty($filterChoices))
+                    <fieldset class="space-y-3">
+                        <legend class="text-sm font-medium text-gray-700">Filtros</legend>
+                        @foreach ($filterChoices as $key => $choices)
+                            @php
+                                $selectedFilter = old('filter_'.$key, $dashboard->layout['filters'][$key] ?? '');
+                            @endphp
+                            <div>
+                                <x-input-label :value="\App\Services\DashboardLayout::FILTERS[$dashboard->definition->code][$key]" />
+                                <select name="filter_{{ $key }}" class="mt-1 block w-full rounded-md border-gray-300">
+                                    <option value="">Sin filtrar</option>
+                                    @foreach ($choices as $choice)
+                                        <option value="{{ $choice }}" @selected($selectedFilter === $choice)>{{ $choice }}</option>
+                                    @endforeach
+                                </select>
+                                <x-input-error class="mt-2" :messages="$errors->get('filter_'.$key)" />
+                            </div>
+                        @endforeach
+                    </fieldset>
+                @endif
+
                 <div class="flex items-center gap-4">
                     <x-primary-button>Guardar</x-primary-button>
                     <a href="{{ route('admin.entitlements.index', $client) }}" class="text-sm text-gray-600 hover:underline">Volver</a>

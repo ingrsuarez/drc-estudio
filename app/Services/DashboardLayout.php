@@ -52,6 +52,25 @@ class DashboardLayout
     ];
 
     /** @var array<string, array<string, string>> */
+    public const FILTERS = [
+        'financiero' => [
+            'counterparty' => 'Contraparte',
+            'status' => 'Estado',
+            'account' => 'Cuenta',
+        ],
+        'impuestos' => [
+            'status' => 'Estado',
+        ],
+    ];
+
+    /** @var array<string, string> */
+    public const FILTER_EMPTY = [
+        'counterparty' => 'Sin contraparte',
+        'status' => 'Sin estado',
+        'account' => 'Sin cuenta',
+    ];
+
+    /** @var array<string, array<string, string>> */
     public const WIDGETS = [
         'financiero' => [
             'sales_total' => 'Ventas del período',
@@ -71,6 +90,36 @@ class DashboardLayout
     public function chartMeasures(?string $code): array
     {
         return self::CHARTS[$code] ?? [];
+    }
+
+    /** @return array<string, string> */
+    public function filtersFor(?string $code): array
+    {
+        return self::FILTERS[$code] ?? [];
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    public function savedFilters(ClientDashboard $dashboard): array
+    {
+        $stored = $dashboard->layout['filters'] ?? [];
+
+        if (! is_array($stored)) {
+            return [];
+        }
+
+        $saved = [];
+
+        foreach (array_keys($this->filtersFor($dashboard->definition?->code)) as $key) {
+            $value = trim((string) ($stored[$key] ?? ''));
+
+            if ($value !== '') {
+                $saved[$key] = $value;
+            }
+        }
+
+        return $saved;
     }
 
     /** @return array<string, string> */
@@ -154,6 +203,43 @@ class DashboardLayout
         ];
         $layout['widgets'] = $chosen;
 
+        if ($this->inputHasFilters($input)) {
+            $layout['filters'] = $this->normalizeFilters($code, $input);
+        }
+
         return $layout;
+    }
+
+    /**
+     * @param  array<string, mixed>  $input
+     */
+    private function inputHasFilters(array $input): bool
+    {
+        foreach (array_keys(self::FILTER_EMPTY) as $key) {
+            if (array_key_exists('filter_'.$key, $input)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * @param  array<string, mixed>  $input
+     * @return array<string, string>
+     */
+    private function normalizeFilters(string $code, array $input): array
+    {
+        $filters = [];
+
+        foreach (array_keys($this->filtersFor($code)) as $key) {
+            $value = trim((string) ($input['filter_'.$key] ?? ''));
+
+            if ($value !== '') {
+                $filters[$key] = $value;
+            }
+        }
+
+        return $filters;
     }
 }
