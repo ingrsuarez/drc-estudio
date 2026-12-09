@@ -15,6 +15,7 @@ class DashboardMetricsService
     public function __construct(
         private DashboardLayout $layout,
         private DashboardChartSeries $series,
+        private DashboardFilter $filters,
     ) {}
 
     public function forDashboard(ClientDashboard $dashboard): array
@@ -23,10 +24,11 @@ class DashboardMetricsService
         [$from, $to] = $this->layout->bounds($dashboard);
         $clientId = $dashboard->client_id;
         $code = $dashboard->definition->code;
+        $filters = $this->layout->savedFilters($dashboard);
 
         $payload = match ($code) {
-            'financiero' => $this->financiero($clientId, $from, $to),
-            'impuestos' => $this->impuestos($clientId, $from, $to),
+            'financiero' => $this->financiero($clientId, $from, $to, $filters),
+            'impuestos' => $this->impuestos($clientId, $from, $to, $filters),
             default => ['widgets' => []],
         };
 
@@ -35,15 +37,17 @@ class DashboardMetricsService
             $payload['widgets'] ?? [],
             fn (array $widget) => in_array($widget['key'], $keys, true),
         ));
-        $payload['charts'] = $this->charts($dashboard, $from, $to);
+        $payload['charts'] = $this->charts($dashboard, $from, $to, $filters);
+        $payload['filters'] = $filters;
 
         return $payload;
     }
 
     /**
+     * @param  array<string, string>  $filters
      * @return list<array{id: string, title: string, type: string, labels: list<string>, values: list<float>}>
      */
-    protected function charts(ClientDashboard $dashboard, Carbon $from, Carbon $to): array
+    protected function charts(ClientDashboard $dashboard, Carbon $from, Carbon $to, array $filters): array
     {
         $stored = $dashboard->layout['charts'] ?? [];
 
@@ -64,6 +68,7 @@ class DashboardMetricsService
                 (string) ($chart['category'] ?? ''),
                 $from,
                 $to,
+                $filters,
             );
 
             $charts[] = [
@@ -78,35 +83,55 @@ class DashboardMetricsService
         return $charts;
     }
 
-    protected function financiero(int $clientId, Carbon $from, Carbon $to): array
+    /**
+     * @param  array<string, string>  $filters
+     */
+    protected function financiero(int $clientId, Carbon $from, Carbon $to, array $filters): array
     {
         $start = $from->toDateString();
         $end = $to->toDateString();
 
-        $sales = (float) FactInvoice::forClient($clientId)
-            ->whereDate('issued_on', '>=', $start)
-            ->whereDate('issued_on', '<=', $end)
-            ->sum('total');
+        $sales = (float) $this->filters->restrict(
+            FactInvoice::forClient($clientId)
+                ->whereDate('issued_on', '>=', $start)
+                ->whereDate('issued_on', '<=', $end),
+            $filters,
+            ['counterparty' => 'counterparty_name', 'status' => 'status'],
+        )->sum('total');
 
-        $collections = (float) FactCollection::forClient($clientId)
-            ->whereDate('collected_on', '>=', $start)
-            ->whereDate('collected_on', '<=', $end)
-            ->sum('amount');
+        $collections = (float) $this->filters->restrict(
+            FactCollection::forClient($clientId)
+                ->whereDate('collected_on', '>=', $start)
+                ->whereDate('collected_on', '<=', $end),
+            $filters,
+            ['counterparty' => 'counterparty_name'],
+        )->sum('amount');
 
-        $payments = (float) FactPayment::forClient($clientId)
-            ->whereDate('paid_on', '>=', $start)
-            ->whereDate('paid_on', '<=', $end)
-            ->sum('amount');
+        $payments = (float) $this->filters->restrict(
+            FactPayment::forClient($clientId)
+                ->whereDate('paid_on', '>=', $start)
+                ->whereDate('paid_on', '<=', $end),
+            $filters,
+            ['counterparty' => 'counterparty_name'],
+        )->sum('amount');
 
-        $debit = (float) FactBankMovement::forClient($clientId)
-            ->whereDate('moved_on', '>=', $start)
-            ->whereDate('moved_on', '<=', $end)
-            ->sum('debit');
+        $bank = ['account' => 'account_name'];
 
-        $credit = (float) FactBankMovement::forClient($clientId)
-            ->whereDate('moved_on', '>=', $start)
-            ->whereDate('moved_on', '<=', $end)
-            ->sum('credit');
+        $debit = (float) $this->filters->restrict(
+            FactBankMovement::forClient($clientId)
+                ->whereDate('moved_on', '>=', $start)
+                ->whereDate('moved_on', '<=', $end),
+            $filters,
+            $bank,
+        )->sum('debit');
+
+        $credit = (float) $this->filters->restrict(
+            FactBankMovement::forClient($clientId)
+                ->whereDate('moved_on', '>=', $start)
+                ->whereDate('moved_on', '<=', $end),
+            $filters,
+            $bank,
+        )->sum('credit');
 
         return [
             'period' => [
@@ -122,22 +147,30 @@ class DashboardMetricsService
         ];
     }
 
-    protected function impuestos(int $clientId, Carbon $from, Carbon $to): array
+    /**
+     * @param  array<string, string>  $filters
+     */
+    protected function impuestos(int $clientId, Carbon $from, Carbon $to, array $filters): array
     {
         $start = $from->toDateString();
         $end = $to->toDateString();
 
         $pending = FactTaxObligation::forClient($clientId)
-            ->where(function ($q) {
-                $q->whereNull('status')->orWhereNotIn('status', ['pagado', 'paid', 'cancelado']);
-            })
             ->where(function ($q) use ($start, $end) {
                 $q->whereNull('due_on')
                     ->orWhere(function ($q) use ($start, $end) {
                         $q->whereDate('due_on', '>=', $start)
                             ->whereDate('due_on', '<=', $end);
                     });
-            })
+            });
+
+        if (! isset($filters['status'])) {
+            $pending->where(function ($q) {
+                $q->whereNull('status')->orWhereNotIn('status', ['pagado', 'paid', 'cancelado']);
+            });
+        }
+
+        $pending = $this->filters->restrict($pending, $filters, ['status' => 'status'])
             ->orderBy('due_on')
             ->limit(20)
             ->get();

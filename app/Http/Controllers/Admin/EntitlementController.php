@@ -7,6 +7,7 @@ use App\Models\Client;
 use App\Models\ClientDashboard;
 use App\Models\ClientDashboardEntitlement;
 use App\Models\DashboardDefinition;
+use App\Services\DashboardFilterOptions;
 use App\Services\DashboardLayout;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -27,9 +28,9 @@ class EntitlementController extends Controller
         ]);
     }
 
-    public function store(Request $request, Client $client, DashboardLayout $layout): RedirectResponse
+    public function store(Request $request, Client $client, DashboardLayout $layout, DashboardFilterOptions $options): RedirectResponse
     {
-        $data = $this->validateDashboard($request, $client, $layout);
+        $data = $this->validateDashboard($request, $client, $layout, $options);
 
         $definition = DashboardDefinition::query()->findOrFail($data['dashboard_definition_id']);
 
@@ -52,22 +53,28 @@ class EntitlementController extends Controller
             ->with('status', 'Tablero creado.');
     }
 
-    public function edit(Client $client, ClientDashboard $dashboard, DashboardLayout $layout): View
+    public function edit(Client $client, ClientDashboard $dashboard, DashboardLayout $layout, DashboardFilterOptions $options): View
     {
         $dashboard->load('definition');
+        $choices = [];
+
+        foreach (array_keys($layout->filtersFor($dashboard->definition->code)) as $key) {
+            $choices[$key] = $options->choices($client->id, $key, $dashboard);
+        }
 
         return view('admin.dashboards.edit', [
             'client' => $client,
             'dashboard' => $dashboard,
             'layout' => $layout,
             'widgets' => $layout->widgetsFor($dashboard->definition->code),
+            'filterChoices' => $choices,
         ]);
     }
 
-    public function update(Request $request, Client $client, ClientDashboard $dashboard, DashboardLayout $layout): RedirectResponse
+    public function update(Request $request, Client $client, ClientDashboard $dashboard, DashboardLayout $layout, DashboardFilterOptions $options): RedirectResponse
     {
         $dashboard->load('definition');
-        $data = $this->validateDashboard($request, $client, $layout, $dashboard);
+        $data = $this->validateDashboard($request, $client, $layout, $options, $dashboard);
 
         $dashboard->update([
             'title' => $data['title'],
@@ -89,7 +96,7 @@ class EntitlementController extends Controller
     /**
      * @return array<string, mixed>
      */
-    private function validateDashboard(Request $request, Client $client, DashboardLayout $layout, ?ClientDashboard $dashboard = null): array
+    private function validateDashboard(Request $request, Client $client, DashboardLayout $layout, DashboardFilterOptions $options, ?ClientDashboard $dashboard = null): array
     {
         $definitionId = $dashboard?->dashboard_definition_id ?? $request->input('dashboard_definition_id');
         $code = DashboardDefinition::query()->find($definitionId)?->code;
@@ -109,6 +116,15 @@ class EntitlementController extends Controller
             'widgets' => ['required', 'array', 'min:1'],
             'widgets.*' => ['string', Rule::in(array_keys($layout->widgetsFor($code)))],
         ];
+
+        foreach (array_keys($layout->filtersFor($code)) as $key) {
+            $rules['filter_'.$key] = [
+                'nullable',
+                'string',
+                'max:255',
+                Rule::in(array_merge([''], $options->choices($client->id, $key, $dashboard))),
+            ];
+        }
 
         if ($dashboard === null) {
             $rules['dashboard_definition_id'] = ['required', 'exists:dashboard_definitions,id'];
