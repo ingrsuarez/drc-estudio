@@ -1,7 +1,7 @@
 # ROADMAP — DRC Estudio
 
 > Versiones planificadas, en progreso y completadas.
-> Última actualización: 2026-12-07 — **v0.5.0** en `main`. La cola de prompts está vacía.
+> Última actualización: 2026-12-08 — **v0.6.0** en `main`. La cola de prompts está vacía.
 
 ---
 
@@ -26,6 +26,7 @@ La rama de integración es `main`. La cola vive en `agent-bootstrap/prompts/`.
 | v0.3.0 | Sync de la arquitectura Labit al warehouse | 2026-12-07 | Cada cliente con arquitectura Labit sincroniza por su URL y su clave. El Financiero muestra el mes, incluido hoy. |
 | v0.4.0 | El estudio arma el tablero | 2026-12-07 | Varios tableros por cliente. Período y bloques. El cliente los ve y no los edita. |
 | v0.5.0 | Gráficos del tablero | 2026-12-07 | Barras, líneas o torta. Una medida y una categoría sobre el período del tablero. |
+| v0.6.0 | Filtros del tablero | 2026-12-08 | Contraparte, estado y cuenta guardados en el tablero. La URL no cambia el período ni los filtros. |
 
 ---
 
@@ -44,8 +45,7 @@ El orden sigue las fases del producto: primero el armado de tableros, después l
 
 | Versión | Nombre | Estado | Prompt | Notas |
 |---|---|---|---|---|
-| v0.6.0 | Filtros del tablero | 📋 Planificada | — | Depende de v0.5.0. Contraparte, estado y cuenta. El cliente no cambia el período por la URL. |
-| v0.7.0 | Descarga PDF | 📋 Planificada | — | Depende de v0.5.0. El mismo tablero que se ve en pantalla. |
+| v0.7.0 | Descarga PDF | 📋 Planificada | — | Depende de v0.6.0. El mismo tablero que se ve en pantalla, con números, gráficos y filtros. |
 
 ### Conectores y warehouse
 
@@ -68,15 +68,16 @@ No hay prompts en cola.
 - Programación del sync (cron o schedule) además del disparo manual
 - Alta de usuarios del cliente desde el estudio (`users.manage` existe y no tiene pantalla)
 - Más plantillas además de Financiero e Impositivo
+- API de agentes: un usuario entra con token y solo hace lo que el propietario le habilitó
 
 ---
 
 ## Progreso general
 
 ```
-Completadas:    v0.1.0 a v0.5.0
+Completadas:    v0.1.0 a v0.6.0
 Cola de prompts: vacía
-Siguiente:      definir v0.6.0, filtros del tablero
+Siguiente:      definir v0.7.0, descarga PDF
 ```
 
 ---
