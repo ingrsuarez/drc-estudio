@@ -118,6 +118,37 @@
                     <x-primary-button>Agregar</x-primary-button>
                 </form>
             </section>
+
+            <section class="bg-white shadow-sm rounded-lg p-6 mt-6 space-y-3">
+                <h3 class="font-semibold text-gray-900">Orden en pantalla</h3>
+                <p class="text-sm text-gray-500">Este es el orden que ve el cliente.</p>
+                @php $tokens = $layout->tokens($dashboard); @endphp
+                <ol class="space-y-2">
+                    @foreach ($tokens as $index => $token)
+                        <li class="flex items-center justify-between gap-4 border rounded-md px-4 py-2">
+                            <span class="text-sm text-gray-800">{{ $layout->tokenLabel($dashboard, $token) }}</span>
+                            <span class="flex items-center gap-3">
+                                @if ($index > 0)
+                                    <form method="POST" action="{{ route('admin.dashboards.order', [$client, $dashboard]) }}">
+                                        @csrf
+                                        <input type="hidden" name="token" value="{{ $token }}">
+                                        <input type="hidden" name="direction" value="up">
+                                        <button type="submit" class="text-sm text-indigo-600 hover:underline">Subir</button>
+                                    </form>
+                                @endif
+                                @if ($index < count($tokens) - 1)
+                                    <form method="POST" action="{{ route('admin.dashboards.order', [$client, $dashboard]) }}">
+                                        @csrf
+                                        <input type="hidden" name="token" value="{{ $token }}">
+                                        <input type="hidden" name="direction" value="down">
+                                        <button type="submit" class="text-sm text-indigo-600 hover:underline">Bajar</button>
+                                    </form>
+                                @endif
+                            </span>
+                        </li>
+                    @endforeach
+                </ol>
+            </section>
         </div>
     </div>
 

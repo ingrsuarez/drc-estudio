@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\AgentController;
 use App\Http\Controllers\Admin\ClientController;
 use App\Http\Controllers\Admin\ConnectionController;
 use App\Http\Controllers\Admin\DashboardChartController;
+use App\Http\Controllers\Admin\DashboardOrderController;
 use App\Http\Controllers\Admin\EntitlementController;
 use App\Http\Controllers\ClientDashboardController;
 use App\Http\Controllers\HomeDashboardController;
@@ -42,6 +43,8 @@ Route::middleware(['auth'])->group(function () {
                 ->name('dashboards.charts.update');
             Route::delete('clients/{client}/dashboards/{dashboard}/charts/{chart}', [DashboardChartController::class, 'destroy'])
                 ->name('dashboards.charts.destroy');
+            Route::post('clients/{client}/dashboards/{dashboard}/order', DashboardOrderController::class)
+                ->name('dashboards.order');
         });
 
         Route::middleware('role:super_admin')->group(function () {
