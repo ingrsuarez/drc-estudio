@@ -130,8 +130,25 @@ class DashboardChartController extends Controller
      */
     private function save(ClientDashboard $dashboard, array $charts): void
     {
-        $layout = $dashboard->layout ?? [];
-        $layout['charts'] = array_values($charts);
-        $dashboard->update(['layout' => $layout]);
+        $stored = $dashboard->layout ?? [];
+        $stored['charts'] = array_values($charts);
+
+        if (is_array($stored['order'] ?? null)) {
+            $service = app(DashboardLayout::class);
+            $allowed = array_map(
+                fn (string $key): string => 'widget:'.$key,
+                $service->selectedKeys($dashboard),
+            );
+
+            foreach ($stored['charts'] as $chart) {
+                if (is_array($chart) && is_string($chart['id'] ?? null) && $chart['id'] !== '') {
+                    $allowed[] = 'chart:'.$chart['id'];
+                }
+            }
+
+            $stored['order'] = $service->alignOrder($stored['order'], $allowed);
+        }
+
+        $dashboard->update(['layout' => $stored]);
     }
 }

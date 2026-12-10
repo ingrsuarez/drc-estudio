@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Client;
 use App\Models\ClientDashboard;
 use App\Services\AgentAccess;
+use App\Services\DashboardLayout;
 use App\Services\DashboardMetricsService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -47,7 +48,7 @@ class AgentController extends Controller
         ]);
     }
 
-    public function dashboard(Request $request, ClientDashboard $dashboard, AgentAccess $access, DashboardMetricsService $metrics): JsonResponse
+    public function dashboard(Request $request, ClientDashboard $dashboard, AgentAccess $access, DashboardMetricsService $metrics, DashboardLayout $layout): JsonResponse
     {
         $access->authorizeDashboard($request->user(), $dashboard);
         $payload = $metrics->forDashboard($dashboard);
@@ -61,6 +62,7 @@ class AgentController extends Controller
             'filters' => $payload['filters'] ?? [],
             'widgets' => $payload['widgets'] ?? [],
             'charts' => $payload['charts'] ?? [],
+            'order' => $layout->tokens($dashboard),
         ]);
     }
 }

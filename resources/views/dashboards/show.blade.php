@@ -26,6 +26,11 @@
                 </p>
             @endif
 
+            @php
+                $sections = app(\App\Services\DashboardLayout::class)->sections($dashboard, $metrics);
+            @endphp
+
+            @if ($sections === null)
             <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
                 @foreach ($metrics['widgets'] as $widget)
                     @if (($widget['type'] ?? 'kpi') !== 'table')
@@ -91,6 +96,68 @@
                         </div>
                     @endforeach
                 </div>
+            @endif
+            @else
+                @foreach ($sections as $section)
+                    @if ($section['kind'] === 'kpis')
+                        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
+                            @foreach ($section['items'] as $widget)
+                                <div class="bg-white shadow-sm rounded-lg p-6">
+                                    <p class="text-sm text-gray-500">{{ $widget['title'] }}</p>
+                                    <p class="text-2xl font-semibold mt-2">
+                                        @if (($widget['format'] ?? null) === 'money')
+                                            $ {{ number_format($widget['value'] ?? 0, 2, ',', '.') }}
+                                        @else
+                                            {{ $widget['value'] ?? '—' }}
+                                        @endif
+                                    </p>
+                                </div>
+                            @endforeach
+                        </div>
+                    @elseif ($section['kind'] === 'table')
+                        @php $widget = $section['widget']; @endphp
+                        <div class="bg-white shadow-sm rounded-lg overflow-hidden">
+                            <div class="px-6 py-4 border-b">
+                                <h3 class="font-semibold text-gray-900">{{ $widget['title'] }}</h3>
+                            </div>
+                            <div class="overflow-x-auto">
+                                <table class="min-w-full text-sm">
+                                    <thead class="bg-gray-50 text-left text-gray-600">
+                                        <tr>
+                                            <th class="px-6 py-3">Impuesto</th>
+                                            <th class="px-6 py-3">Período</th>
+                                            <th class="px-6 py-3">Vence</th>
+                                            <th class="px-6 py-3">Importe</th>
+                                            <th class="px-6 py-3">Estado</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @forelse ($widget['rows'] ?? [] as $row)
+                                            <tr class="border-t">
+                                                <td class="px-6 py-3">{{ $row['tax_code'] }}</td>
+                                                <td class="px-6 py-3">{{ $row['period'] }}</td>
+                                                <td class="px-6 py-3">{{ $row['due_on'] ?? '—' }}</td>
+                                                <td class="px-6 py-3">$ {{ number_format($row['amount'], 2, ',', '.') }}</td>
+                                                <td class="px-6 py-3">{{ $row['status'] ?? '—' }}</td>
+                                            </tr>
+                                        @empty
+                                            <tr>
+                                                <td colspan="5" class="px-6 py-6 text-gray-500">Sin obligaciones cargadas.</td>
+                                            </tr>
+                                        @endforelse
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    @elseif ($section['kind'] === 'chart')
+                        @php $chart = $section['chart']; @endphp
+                        <div class="bg-white shadow-sm rounded-lg p-6">
+                            <h3 class="font-semibold text-gray-900">{{ $chart['title'] }}</h3>
+                            <canvas class="mt-4" data-chart="chart-data-{{ $chart['id'] }}" data-type="{{ $chart['type'] }}" data-title="{{ $chart['title'] }}"></canvas>
+                            <script type="application/json" id="chart-data-{{ $chart['id'] }}">@json(['labels' => $chart['labels'], 'values' => $chart['values']])</script>
+                        </div>
+                    @endif
+                @endforeach
             @endif
 
             @if (collect($metrics['widgets'])->every(fn ($w) => ($w['value'] ?? null) === 0.0 || ($w['value'] ?? null) === 0))

@@ -33,6 +33,11 @@
         </p>
     @endif
 
+    @php
+        $sections = app(\App\Services\DashboardLayout::class)->sections($dashboard, $metrics);
+    @endphp
+
+    @if ($sections === null)
     @foreach ($metrics['widgets'] as $widget)
         @if (($widget['type'] ?? 'kpi') !== 'table')
             <div class="kpi">
@@ -104,6 +109,77 @@
             </tbody>
         </table>
     @endforeach
+    @else
+        @foreach ($sections as $section)
+            @if ($section['kind'] === 'kpis')
+                @foreach ($section['items'] as $widget)
+                    <div class="kpi">
+                        {{ $widget['title'] }}
+                        <strong>
+                            @if (($widget['format'] ?? null) === 'money')
+                                $ {{ number_format($widget['value'] ?? 0, 2, ',', '.') }}
+                            @else
+                                {{ $widget['value'] ?? '—' }}
+                            @endif
+                        </strong>
+                    </div>
+                @endforeach
+            @elseif ($section['kind'] === 'table')
+                @php $widget = $section['widget']; @endphp
+                <h2>{{ $widget['title'] }}</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Impuesto</th>
+                            <th>Período</th>
+                            <th>Vence</th>
+                            <th>Importe</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @forelse ($widget['rows'] ?? [] as $row)
+                            <tr>
+                                <td>{{ $row['tax_code'] }}</td>
+                                <td>{{ $row['period'] }}</td>
+                                <td>{{ $row['due_on'] ?? '—' }}</td>
+                                <td>$ {{ number_format($row['amount'], 2, ',', '.') }}</td>
+                                <td>{{ $row['status'] ?? '—' }}</td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="5">Sin obligaciones cargadas.</td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            @elseif ($section['kind'] === 'chart')
+                @php $chart = $section['chart']; @endphp
+                <h2>{{ $chart['title'] }}</h2>
+                <p>{{ \App\Services\DashboardLayout::CHART_TYPES[$chart['type']] ?? $chart['type'] }}</p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Etiqueta</th>
+                            <th>Valor</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @forelse ($chart['labels'] as $index => $label)
+                            <tr>
+                                <td>{{ $label }}</td>
+                                <td>{{ number_format($chart['values'][$index] ?? 0, 2, ',', '.') }}</td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="2">Sin datos en este período.</td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            @endif
+        @endforeach
+    @endif
 
     @if (collect($metrics['widgets'])->every(fn ($w) => ($w['value'] ?? null) === 0.0 || ($w['value'] ?? null) === 0))
         <p class="note">Todavía no hay hechos sincronizados para este cliente. Los KPIs se llenarán cuando el conector ERP/ARCA haga sync.</p>

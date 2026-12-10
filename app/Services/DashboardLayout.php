@@ -145,6 +145,183 @@ class DashboardLayout
     }
 
     /**
+     * @return list<string>
+     */
+    public function tokens(ClientDashboard $dashboard): array
+    {
+        $allowed = $this->allowedTokens($dashboard);
+        $stored = $dashboard->layout['order'] ?? null;
+
+        if (! is_array($stored)) {
+            return $allowed;
+        }
+
+        return $this->alignOrder($stored, $allowed);
+    }
+
+    /**
+     * @param  list<string>  $tokens
+     * @return list<string>
+     */
+    public function move(array $tokens, string $token, string $direction): array
+    {
+        $index = array_search($token, $tokens, true);
+
+        if ($index === false) {
+            return array_values($tokens);
+        }
+
+        $swap = $direction === 'up' ? $index - 1 : $index + 1;
+
+        if (! array_key_exists($swap, $tokens)) {
+            return array_values($tokens);
+        }
+
+        [$tokens[$index], $tokens[$swap]] = [$tokens[$swap], $tokens[$index]];
+
+        return array_values($tokens);
+    }
+
+    /**
+     * @param  array<string, mixed>  $metrics
+     * @return list<array<string, mixed>>|null
+     */
+    public function sections(ClientDashboard $dashboard, array $metrics): ?array
+    {
+        if (! is_array($dashboard->layout['order'] ?? null)) {
+            return null;
+        }
+
+        $widgets = [];
+
+        foreach ($metrics['widgets'] ?? [] as $widget) {
+            if (is_array($widget) && isset($widget['key'])) {
+                $widgets[$widget['key']] = $widget;
+            }
+        }
+
+        $charts = [];
+
+        foreach ($metrics['charts'] ?? [] as $chart) {
+            if (is_array($chart) && isset($chart['id'])) {
+                $charts[$chart['id']] = $chart;
+            }
+        }
+
+        $sections = [];
+        $kpis = [];
+        $flush = function () use (&$sections, &$kpis): void {
+            if ($kpis === []) {
+                return;
+            }
+
+            $sections[] = ['kind' => 'kpis', 'items' => $kpis];
+            $kpis = [];
+        };
+
+        foreach ($this->tokens($dashboard) as $token) {
+            if (str_starts_with($token, 'widget:')) {
+                $widget = $widgets[substr($token, 7)] ?? null;
+
+                if (! is_array($widget)) {
+                    continue;
+                }
+
+                if (($widget['type'] ?? 'kpi') === 'table') {
+                    $flush();
+                    $sections[] = ['kind' => 'table', 'widget' => $widget];
+                } else {
+                    $kpis[] = $widget;
+                }
+
+                continue;
+            }
+
+            if (! str_starts_with($token, 'chart:')) {
+                continue;
+            }
+
+            $chart = $charts[substr($token, 6)] ?? null;
+
+            if (! is_array($chart)) {
+                continue;
+            }
+
+            $flush();
+            $sections[] = ['kind' => 'chart', 'chart' => $chart];
+        }
+
+        $flush();
+
+        return $sections;
+    }
+
+    public function tokenLabel(ClientDashboard $dashboard, string $token): string
+    {
+        if (str_starts_with($token, 'widget:')) {
+            $key = substr($token, 7);
+
+            return $this->widgetsFor($dashboard->definition?->code)[$key] ?? $key;
+        }
+
+        if (str_starts_with($token, 'chart:')) {
+            $id = substr($token, 6);
+
+            foreach ($dashboard->layout['charts'] ?? [] as $chart) {
+                if (is_array($chart) && ($chart['id'] ?? null) === $id) {
+                    return (string) ($chart['title'] ?? 'Gráfico');
+                }
+            }
+        }
+
+        return $token;
+    }
+
+    /**
+     * @param  list<mixed>  $stored
+     * @param  list<string>  $allowed
+     * @return list<string>
+     */
+    public function alignOrder(array $stored, array $allowed): array
+    {
+        $allowedMap = array_flip($allowed);
+        $ordered = [];
+
+        foreach ($stored as $token) {
+            if (is_string($token) && isset($allowedMap[$token]) && ! in_array($token, $ordered, true)) {
+                $ordered[] = $token;
+            }
+        }
+
+        foreach ($allowed as $token) {
+            if (! in_array($token, $ordered, true)) {
+                $ordered[] = $token;
+            }
+        }
+
+        return $ordered;
+    }
+
+    /**
+     * @return list<string>
+     */
+    private function allowedTokens(ClientDashboard $dashboard): array
+    {
+        $tokens = array_map(
+            fn (string $key): string => 'widget:'.$key,
+            $this->selectedKeys($dashboard),
+        );
+
+        foreach ($dashboard->layout['charts'] ?? [] as $chart) {
+            if (is_array($chart) && is_string($chart['id'] ?? null) && $chart['id'] !== '') {
+                $tokens[] = 'chart:'.$chart['id'];
+            }
+        }
+
+        return $tokens;
+    }
+
+    /**
      * @return array{0: Carbon, 1: Carbon}
      */
     public function bounds(ClientDashboard $dashboard): array
@@ -205,6 +382,18 @@ class DashboardLayout
 
         if ($this->inputHasFilters($input)) {
             $layout['filters'] = $this->normalizeFilters($code, $input);
+        }
+
+        if (is_array($layout['order'] ?? null)) {
+            $allowed = array_map(fn (string $key): string => 'widget:'.$key, $chosen);
+
+            foreach ($layout['charts'] ?? [] as $chart) {
+                if (is_array($chart) && is_string($chart['id'] ?? null) && $chart['id'] !== '') {
+                    $allowed[] = 'chart:'.$chart['id'];
+                }
+            }
+
+            $layout['order'] = $this->alignOrder($layout['order'], $allowed);
         }
 
         return $layout;

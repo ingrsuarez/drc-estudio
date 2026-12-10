@@ -4,6 +4,20 @@ El formato sigue versiones con fecha. Cada entrada dice qué quedó disponible y
 
 ---
 
+## [v0.9.0] — 2026-12-10 — Orden del tablero
+
+### Added
+
+- El propietario sube o baja cada bloque y cada gráfico.
+- El cliente, el PDF y la API muestran ese orden.
+
+### Notes
+
+- Si nadie movió nada, el tablero sigue como antes: bloques y, debajo, gráficos.
+- Bejerman pasa a v0.10.0.
+
+---
+
 ## [v0.8.0] — 2026-12-09 — API de agentes
 
 ### Added
