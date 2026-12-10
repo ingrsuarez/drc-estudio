@@ -1,7 +1,7 @@
 # ROADMAP — DRC Estudio
 
 > Versiones planificadas, en progreso y completadas.
-> Última actualización: 2026-12-09 — **v0.8.0** en `main`. La cola de prompts está vacía.
+> Última actualización: 2026-12-10 — **v0.9.0** en `main`. La cola de prompts está vacía.
 
 ---
 
@@ -29,6 +29,7 @@ La rama de integración es `main`. La cola vive en `agent-bootstrap/prompts/`.
 | v0.6.0 | Filtros del tablero | 2026-12-08 | Contraparte, estado y cuenta guardados en el tablero. La URL no cambia el período ni los filtros. |
 | v0.7.0 | Descarga PDF | 2026-12-09 | El mismo tablero en PDF. Cada gráfico sale como tabla de etiqueta y valor. |
 | v0.8.0 | API de agentes | 2026-12-09 | El propietario habilita un agente con token. Lee clientes y tableros según el permiso. No crea ni sincroniza. |
+| v0.9.0 | Orden del tablero | 2026-12-10 | El propietario ordena bloques y gráficos. El cliente, el PDF y la API respetan ese orden. |
 
 ---
 
@@ -47,9 +48,9 @@ El orden sigue las fases del producto: primero el armado de tableros, después l
 
 | Versión | Nombre | Estado | Prompt | Notas |
 |---|---|---|---|---|
-| v0.9.0 | Conector Bejerman | 📋 Planificada | — | Mismo contrato `ErpConnector` y la misma escritura al warehouse. |
-| v0.10.0 | Conector Tango | 📋 Planificada | — | Puede ir en paralelo con v0.9.0. |
-| v0.11.0 | Conector ARCA | 📋 Planificada | — | Alimenta `fact_tax_obligations` para el tablero Impositivo. |
+| v0.10.0 | Conector Bejerman | 📋 Planificada | — | Mismo contrato `ErpConnector` y la misma escritura al warehouse. |
+| v0.11.0 | Conector Tango | 📋 Planificada | — | Puede ir en paralelo con v0.10.0. |
+| v0.12.0 | Conector ARCA | 📋 Planificada | — | Alimenta `fact_tax_obligations` para el tablero Impositivo. |
 
 ---
 
@@ -70,9 +71,9 @@ No hay prompts en cola.
 ## Progreso general
 
 ```
-Completadas:    v0.1.0 a v0.8.0
+Completadas:    v0.1.0 a v0.9.0
 Cola de prompts: vacía
-Siguiente:      definir v0.9.0, conector Bejerman
+Siguiente:      definir v0.10.0, conector Bejerman
 ```
 
 ---
