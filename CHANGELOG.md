@@ -4,6 +4,21 @@ El formato sigue versiones con fecha. Cada entrada dice qué quedó disponible y
 
 ---
 
+## [v0.10.0] — 2026-12-11 — Usuarios del cliente
+
+### Added
+
+- El propietario o un analista crea un usuario de un cliente, con rol de administrador o de lectura.
+- Ese usuario entra y ve los tableros vigentes de su cliente.
+
+### Notes
+
+- No hay migración. El usuario queda atado al `client_id` que ya existía.
+- El usuario del cliente no abre esta pantalla ni ve otro cliente.
+- No se edita, desactiva ni borra desde aquí.
+
+---
+
 ## [v0.9.0] — 2026-12-10 — Orden del tablero
 
 ### Added
