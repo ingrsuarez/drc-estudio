@@ -1,7 +1,7 @@
 # STATUS — DRC Estudio
 
 > Foto rápida para los agentes. El plan está en `ROADMAP.md` y el detalle técnico en `BLUEPRINT.md`.
-> Última actualización: 2026-12-10 — **v0.9.0** en `main`. La cola de prompts está vacía.
+> Última actualización: 2026-12-11 — **v0.10.0** en `main`. Hay siete prompts en cola. El primero es v0.11.0.
 
 ---
 
@@ -9,23 +9,34 @@
 
 | Campo | Valor |
 |---|---|
-| Versión actual | **v0.9.0** |
-| Última completada | **v0.9.0** — Orden del tablero |
+| Versión actual | **v0.10.0** |
+| Última completada | **v0.10.0** — Usuarios del cliente |
 | En proceso | — |
-| Próxima recomendada | **v0.10.0** — Conector Bejerman |
-| Pendientes en cola | 0 |
+| Próxima recomendada | **v0.11.0** — Sync programado |
+| Pendientes en cola | 7 |
 | Rama de integración | `main` |
 
 ---
 
 ## Cola de prompts
 
-No hay prompts en `pendientes/` ni en `en_proceso/`.
+| Versión | Nombre | Archivo |
+|---|---|---|
+| v0.11.0 | Sync programado | `agent-bootstrap/prompts/pendientes/v0.11.0-sync-programado.md` |
+| v0.12.0 | Lectura del warehouse | `agent-bootstrap/prompts/pendientes/v0.12.0-lectura-warehouse.md` |
+| v0.13.0 | Importación CSV | `agent-bootstrap/prompts/pendientes/v0.13.0-importacion-csv.md` |
+| v0.14.0 | Caja a 13 semanas | `agent-bootstrap/prompts/pendientes/v0.14.0-caja-13-semanas.md` |
+| v0.15.0 | Calendario de vencimientos | `agent-bootstrap/prompts/pendientes/v0.15.0-calendario-vencimientos.md` |
+| v0.16.0 | Conector Tango | `agent-bootstrap/prompts/pendientes/v0.16.0-conector-tango.md` |
+| v0.17.0 | Conector Bejerman | `agent-bootstrap/prompts/pendientes/v0.17.0-conector-bejerman.md` |
+
+No hay prompts en `en_proceso/`.
 
 ### Completadas
 
 | Versión | Nombre | Fecha | Notas |
 |---|---|---|---|
+| v0.10.0 | Usuarios del cliente | 2026-12-11 | El estudio crea el usuario. Ese usuario ve los tableros de su cliente. |
 | v0.9.0 | Orden del tablero | 2026-12-10 | El propietario sube o baja bloques y gráficos. El cliente ve ese orden. |
 | v0.8.0 | API de agentes | 2026-12-09 | El propietario crea un agente, le asigna permisos y le entrega un token. La API lee los tableros que ese permiso habilita. |
 | v0.7.0 | Descarga PDF | 2026-12-09 | El mismo tablero en PDF: período, filtros, números y puntos de cada gráfico. |

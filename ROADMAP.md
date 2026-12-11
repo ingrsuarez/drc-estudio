@@ -1,7 +1,7 @@
 # ROADMAP — DRC Estudio
 
 > Versiones planificadas, en progreso y completadas.
-> Última actualización: 2026-12-10 — **v0.9.0** en `main`. La cola de prompts está vacía.
+> Última actualización: 2026-12-11 — **v0.10.0** en `main`. La cola sigue en v0.11.0.
 
 ---
 
@@ -30,6 +30,7 @@ La rama de integración es `main`. La cola vive en `agent-bootstrap/prompts/`.
 | v0.7.0 | Descarga PDF | 2026-12-09 | El mismo tablero en PDF. Cada gráfico sale como tabla de etiqueta y valor. |
 | v0.8.0 | API de agentes | 2026-12-09 | El propietario habilita un agente con token. Lee clientes y tableros según el permiso. No crea ni sincroniza. |
 | v0.9.0 | Orden del tablero | 2026-12-10 | El propietario ordena bloques y gráficos. El cliente, el PDF y la API respetan ese orden. |
+| v0.10.0 | Usuarios del cliente | 2026-12-11 | El estudio crea `client_admin` o `client_viewer`. Ese usuario ve los tableros de su cliente. |
 
 ---
 
@@ -42,38 +43,56 @@ La rama de integración es `main`. La cola vive en `agent-bootstrap/prompts/`.
 
 ## Planificado
 
-El orden sigue las fases del producto: primero el armado de tableros, después los gráficos, y más adelante el resto de los orígenes.
+La primera versión que pidió el cliente es: cierre mensual con Tango en solo lectura, caja a 13 semanas, tablero del cliente con login y PDF, y calendario de vencimientos por CUIT. El tablero y el PDF ya están. No hay conexión a ARCA ni claves fiscales.
 
-### Conectores y warehouse
+### Estudio, datos y tableros
 
 | Versión | Nombre | Estado | Prompt | Notas |
 |---|---|---|---|---|
-| v0.10.0 | Conector Bejerman | 📋 Planificada | — | Mismo contrato `ErpConnector` y la misma escritura al warehouse. |
-| v0.11.0 | Conector Tango | 📋 Planificada | — | Puede ir en paralelo con v0.10.0. |
-| v0.12.0 | Conector ARCA | 📋 Planificada | — | Alimenta `fact_tax_obligations` para el tablero Impositivo. |
+| v0.11.0 | Sync programado | 📋 Lista | `pendientes/v0.11.0-sync-programado.md` | Labit activo, todos los días a las 06:00 de Argentina. El botón sigue. |
+| v0.12.0 | Lectura del warehouse | 📋 Lista | `pendientes/v0.12.0-lectura-warehouse.md` | El estudio ve facturas, cobranzas, pagos y bancos, fila por fila. |
+| v0.13.0 | Importación CSV | 📋 Lista | `pendientes/v0.13.0-importacion-csv.md` | El estudio carga la exportación del ERP. No se escribe en la base del cliente. |
+| v0.14.0 | Caja a 13 semanas | 📋 Lista | `pendientes/v0.14.0-caja-13-semanas.md` | El saldo sale de los bancos. El estudio carga lo esperado. El cliente ve el faltante y el PDF. |
+| v0.15.0 | Calendario de vencimientos | 📋 Lista | `pendientes/v0.15.0-calendario-vencimientos.md` | ARCA, rentas y Convenio, por terminación de CUIT. El estudio carga las fechas. |
+
+### Conectores de solo lectura
+
+| Versión | Nombre | Estado | Prompt | Notas |
+|---|---|---|---|---|
+| v0.16.0 | Conector Tango | 📋 Lista | `pendientes/v0.16.0-conector-tango.md` | Un `SELECT` por dominio, usuario de lectura. El Financiero muestra el mes. |
+| v0.17.0 | Conector Bejerman | 📋 Lista | `pendientes/v0.17.0-conector-bejerman.md` | La misma regla que Tango. El CSV sigue sirviendo para quien exporta Excel. |
 
 ---
 
 ## Backlog activo
 
-No hay prompts en cola.
+| Versión | Nombre | Prompt |
+|---|---|---|
+| v0.11.0 | Sync programado | `agent-bootstrap/prompts/pendientes/v0.11.0-sync-programado.md` |
+| v0.12.0 | Lectura del warehouse | `agent-bootstrap/prompts/pendientes/v0.12.0-lectura-warehouse.md` |
+| v0.13.0 | Importación CSV | `agent-bootstrap/prompts/pendientes/v0.13.0-importacion-csv.md` |
+| v0.14.0 | Caja a 13 semanas | `agent-bootstrap/prompts/pendientes/v0.14.0-caja-13-semanas.md` |
+| v0.15.0 | Calendario de vencimientos | `agent-bootstrap/prompts/pendientes/v0.15.0-calendario-vencimientos.md` |
+| v0.16.0 | Conector Tango | `agent-bootstrap/prompts/pendientes/v0.16.0-conector-tango.md` |
+| v0.17.0 | Conector Bejerman | `agent-bootstrap/prompts/pendientes/v0.17.0-conector-bejerman.md` |
 
 ---
 
 ## Áreas candidatas (sin versión)
 
-- Programación del sync (cron o schedule) además del disparo manual
-- Alta de usuarios del cliente desde el estudio (`users.manage` existe y no tiene pantalla)
-- Más plantillas además de Financiero e Impositivo
+- Sueldos: importar el resumen y el F.931, conciliar el asiento y mostrar el costo por área. Sin datos de personas. Aconpy sigue liquidando.
+- Archivos de IVA, percepciones y retenciones, sin claves fiscales.
+- Auditoría de accesos, doble factor y retención de documentos.
+- La web pública (blog, diagnóstico, WhatsApp) no es este sistema. El prototipo ya existe aparte.
 
 ---
 
 ## Progreso general
 
 ```
-Completadas:    v0.1.0 a v0.9.0
-Cola de prompts: vacía
-Siguiente:      definir v0.10.0, conector Bejerman
+Completadas:    v0.1.0 a v0.10.0
+Cola de prompts: v0.11.0 a v0.17.0
+Siguiente:      ejecutar v0.11.0, sync programado
 ```
 
 ---
