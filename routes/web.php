@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\AgentController;
 use App\Http\Controllers\Admin\ClientController;
+use App\Http\Controllers\Admin\ClientUserController;
 use App\Http\Controllers\Admin\ConnectionController;
 use App\Http\Controllers\Admin\DashboardChartController;
 use App\Http\Controllers\Admin\DashboardOrderController;
@@ -24,6 +25,11 @@ Route::middleware(['auth'])->group(function () {
 
     Route::middleware(['role:super_admin|analyst'])->prefix('admin')->name('admin.')->group(function () {
         Route::resource('clients', ClientController::class)->except(['show', 'destroy']);
+
+        Route::get('clients/{client}/users', [ClientUserController::class, 'index'])
+            ->name('clients.users.index');
+        Route::post('clients/{client}/users', [ClientUserController::class, 'store'])
+            ->name('clients.users.store');
 
         Route::get('clients/{client}/entitlements', [EntitlementController::class, 'index'])
             ->name('entitlements.index');
