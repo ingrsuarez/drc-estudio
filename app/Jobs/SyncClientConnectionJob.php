@@ -74,10 +74,21 @@ class SyncClientConnectionJob implements ShouldQueue
     private function safeMessage(Throwable $e, ClientConnection $connection): string
     {
         $message = $e->getMessage();
-        $apiKey = (string) ($connection->config['api_key'] ?? '');
+        $secrets = [
+            (string) ($connection->config['api_key'] ?? ''),
+            (string) ($connection->config['password'] ?? ''),
+        ];
 
-        if ($apiKey !== '') {
-            $message = str_replace($apiKey, '[redacted]', $message);
+        foreach ($connection->config['queries'] ?? [] as $sql) {
+            if (is_string($sql)) {
+                $secrets[] = $sql;
+            }
+        }
+
+        foreach ($secrets as $secret) {
+            if ($secret !== '') {
+                $message = str_replace($secret, '[redacted]', $message);
+            }
         }
 
         return $message;
