@@ -4,6 +4,21 @@ El formato sigue versiones con fecha. Cada entrada dice qué quedó disponible y
 
 ---
 
+## [v0.11.0] — 2026-12-12 — Sync programado
+
+### Added
+
+- Las conexiones Labit activas se encolan todos los días a las 06:00 de Argentina.
+- El botón Sincronizar sigue haciendo la misma corrida cuando alguien lo aprieta.
+
+### Notes
+
+- No cambia la zona horaria de la aplicación. El «hoy» de los tableros sigue igual. `schedule:list` sin zona muestra las 09:00 UTC; con `--timezone=America/Argentina/Buenos_Aires` muestra las 06:00.
+- En el servidor, el cron tiene que llamar `php artisan schedule:run` cada minuto. Esta versión no lo instala.
+- Si la cola está en `sync`, el job corre en el momento.
+
+---
+
 ## [v0.10.0] — 2026-12-11 — Usuarios del cliente
 
 ### Added
