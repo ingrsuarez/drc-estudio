@@ -4,6 +4,19 @@ El formato sigue versiones con fecha. Cada entrada dice qué quedó disponible y
 
 ---
 
+## [v0.12.0] — 2026-12-12 — Lectura del warehouse
+
+### Added
+
+- El estudio abre Datos de un cliente y ve las últimas facturas, cobranzas, pagos y bancos.
+
+### Notes
+
+- La pantalla es solo lectura. No sincroniza ni modifica filas.
+- El usuario del cliente y el agente no entran. El agente sigue viendo el tablero por la API.
+
+---
+
 ## [v0.11.0] — 2026-12-12 — Sync programado
 
 ### Added
