@@ -1,7 +1,7 @@
 # STATUS — DRC Estudio
 
 > Foto rápida para los agentes. El plan está en `ROADMAP.md` y el detalle técnico en `BLUEPRINT.md`.
-> Última actualización: 2026-12-12 — **v0.13.0** en `main`. Hay cuatro prompts en cola. El primero es v0.14.0.
+> Última actualización: 2026-12-12 — **v0.14.0** en `main`. Hay tres prompts en cola. El primero es v0.15.0.
 
 ---
 
@@ -9,11 +9,11 @@
 
 | Campo | Valor |
 |---|---|
-| Versión actual | **v0.13.0** |
-| Última completada | **v0.13.0** — Importación CSV |
+| Versión actual | **v0.14.0** |
+| Última completada | **v0.14.0** — Caja a 13 semanas |
 | En proceso | — |
-| Próxima recomendada | **v0.14.0** — Caja a 13 semanas |
-| Pendientes en cola | 4 |
+| Próxima recomendada | **v0.15.0** — Calendario de vencimientos |
+| Pendientes en cola | 3 |
 | Rama de integración | `main` |
 
 ---
@@ -22,7 +22,6 @@
 
 | Versión | Nombre | Archivo |
 |---|---|---|
-| v0.14.0 | Caja a 13 semanas | `agent-bootstrap/prompts/pendientes/v0.14.0-caja-13-semanas.md` |
 | v0.15.0 | Calendario de vencimientos | `agent-bootstrap/prompts/pendientes/v0.15.0-calendario-vencimientos.md` |
 | v0.16.0 | Conector Tango | `agent-bootstrap/prompts/pendientes/v0.16.0-conector-tango.md` |
 | v0.17.0 | Conector Bejerman | `agent-bootstrap/prompts/pendientes/v0.17.0-conector-bejerman.md` |
@@ -33,6 +32,7 @@ No hay prompts en `en_proceso/`.
 
 | Versión | Nombre | Fecha | Notas |
 |---|---|---|---|
+| v0.14.0 | Caja a 13 semanas | 2026-12-12 | El cliente ve el faltante cuando el saldo de las semanas queda en rojo. |
 | v0.13.0 | Importación CSV | 2026-12-12 | El estudio carga un CSV. Si el archivo está mal, no se escribe ninguna fila. |
 | v0.12.0 | Lectura del warehouse | 2026-12-12 | El estudio ve las filas de facturas, cobranzas, pagos y bancos. |
 | v0.11.0 | Sync programado | 2026-12-12 | Labit activo se encola todos los días a las 06:00 de Argentina. |
