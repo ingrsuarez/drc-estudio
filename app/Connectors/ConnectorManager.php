@@ -2,6 +2,7 @@
 
 namespace App\Connectors;
 
+use App\Connectors\Bejerman\BejermanConnector;
 use App\Connectors\Contracts\ErpConnector;
 use App\Connectors\Labit\LabitConnector;
 use App\Connectors\Tango\TangoConnector;
@@ -13,7 +14,7 @@ class ConnectorManager
     protected array $map = [
         'labit' => LabitConnector::class,
         'tango' => TangoConnector::class,
-        // 'bejerman' => BejermanConnector::class,
+        'bejerman' => BejermanConnector::class,
         // 'arca' => ArcaConnector::class,
     ];
 

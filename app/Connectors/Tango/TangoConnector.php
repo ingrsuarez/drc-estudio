@@ -19,6 +19,11 @@ class TangoConnector implements ErpConnector
         return 'tango';
     }
 
+    protected function label(): string
+    {
+        return 'Tango';
+    }
+
     public function capabilities(): array
     {
         return TangoQuery::DOMAINS;
@@ -34,13 +39,13 @@ class TangoConnector implements ErpConnector
     public function pull(ClientConnection $connection, string $domain, CarbonInterface $from, CarbonInterface $to): iterable
     {
         if (! in_array($domain, TangoQuery::DOMAINS, true)) {
-            throw new RuntimeException('Tango no sincroniza el dominio '.$domain.'.');
+            throw new RuntimeException($this->label().' no sincroniza el dominio '.$domain.'.');
         }
 
         $sql = trim((string) (($connection->config['queries'][$domain] ?? '')));
 
         if ($sql === '' || ! TangoQuery::allows($sql)) {
-            throw new RuntimeException('Tango no tiene la consulta de '.$domain.'.');
+            throw new RuntimeException($this->label().' no tiene la consulta de '.$domain.'.');
         }
 
         try {
@@ -52,14 +57,14 @@ class TangoConnector implements ErpConnector
             );
         } catch (RuntimeException $e) {
             if (str_contains($e->getMessage(), 'no pudo leer')) {
-                throw new RuntimeException('Tango no pudo leer '.$domain.'.');
+                throw new RuntimeException($this->label().' no pudo leer '.$domain.'.');
             }
 
             throw $e;
         }
 
         foreach ($rows as $row) {
-            yield $this->rows->map($domain, $row);
+            yield $this->rows->map($domain, $row, $this->label());
         }
     }
 }
