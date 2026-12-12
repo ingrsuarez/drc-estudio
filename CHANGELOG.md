@@ -4,6 +4,21 @@ El formato sigue versiones con fecha. Cada entrada dice qué quedó disponible y
 
 ---
 
+## [v0.17.0] — 2026-12-12 — Conector Bejerman
+
+### Added
+
+- El estudio conecta Bejerman con la misma regla que Tango: solo lectura y un SELECT por dominio.
+- Las filas entran al warehouse con origen `bejerman`. El mismo identificador en Tango sigue siendo otra fila.
+
+### Notes
+
+- La contraseña no se vuelve a mostrar. Un SELECT inválido no se guarda.
+- No reemplaza la importación CSV. No se escribe en la base del cliente.
+- No hay conexión a ARCA ni liquidación de sueldos.
+
+---
+
 ## [v0.16.0] — 2026-12-12 — Conector Tango
 
 ### Added

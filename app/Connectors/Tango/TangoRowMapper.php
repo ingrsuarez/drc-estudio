@@ -26,14 +26,14 @@ class TangoRowMapper
      * @param  array<string, mixed>  $row
      * @return array<string, mixed>
      */
-    public function map(string $domain, array $row): array
+    public function map(string $domain, array $row, string $label = 'Tango'): array
     {
         $row = array_change_key_case($row, CASE_LOWER);
         unset($row['password'], $row['api_key']);
 
         foreach (self::REQUIRED[$domain] ?? [] as $column) {
             if (! isset($row[$column]) || trim((string) $row[$column]) === '') {
-                throw new RuntimeException('Tango '.$domain.' devolvió una fila sin '.$column.'.');
+                throw new RuntimeException($label.' '.$domain.' devolvió una fila sin '.$column.'.');
             }
         }
 
@@ -41,7 +41,7 @@ class TangoRowMapper
         $date = trim((string) $row[$dateColumn]);
 
         if (! $this->isDate($date)) {
-            throw new RuntimeException('Tango '.$domain.' devolvió una fila sin '.$dateColumn.'.');
+            throw new RuntimeException($label.' '.$domain.' devolvió una fila sin '.$dateColumn.'.');
         }
 
         $mapped = [
@@ -52,8 +52,8 @@ class TangoRowMapper
         return match ($domain) {
             'invoices' => $mapped + [
                 'issued_on' => $date,
-                'total' => $this->money($row['total'] ?? null, $domain, 'total'),
-                'tax_amount' => $this->money($row['tax_amount'] ?? 0, $domain, 'tax_amount'),
+                'total' => $this->money($row['total'] ?? null, $domain, 'total', $label),
+                'tax_amount' => $this->money($row['tax_amount'] ?? 0, $domain, 'tax_amount', $label),
                 'currency' => $this->currency($row['currency'] ?? null),
                 'document_type' => $this->text($row['document_type'] ?? null),
                 'number' => $this->text($row['number'] ?? null),
@@ -63,13 +63,13 @@ class TangoRowMapper
             ],
             'collections' => $mapped + [
                 'collected_on' => $date,
-                'amount' => $this->money($row['amount'] ?? null, $domain, 'amount'),
+                'amount' => $this->money($row['amount'] ?? null, $domain, 'amount', $label),
                 'method' => $this->text($row['method'] ?? null),
                 'counterparty_name' => $this->text($row['counterparty_name'] ?? null),
             ],
             'payments' => $mapped + [
                 'paid_on' => $date,
-                'amount' => $this->money($row['amount'] ?? null, $domain, 'amount'),
+                'amount' => $this->money($row['amount'] ?? null, $domain, 'amount', $label),
                 'method' => $this->text($row['method'] ?? null),
                 'counterparty_name' => $this->text($row['counterparty_name'] ?? null),
             ],
@@ -77,14 +77,14 @@ class TangoRowMapper
                 'moved_on' => $date,
                 'account_name' => $this->text($row['account_name'] ?? null),
                 'description' => $this->text($row['description'] ?? null),
-                'debit' => $this->money($row['debit'] ?? 0, $domain, 'debit'),
-                'credit' => $this->money($row['credit'] ?? 0, $domain, 'credit'),
+                'debit' => $this->money($row['debit'] ?? 0, $domain, 'debit', $label),
+                'credit' => $this->money($row['credit'] ?? 0, $domain, 'credit', $label),
             ],
-            default => throw new RuntimeException('Tango no sincroniza el dominio '.$domain.'.'),
+            default => throw new RuntimeException($label.' no sincroniza el dominio '.$domain.'.'),
         };
     }
 
-    private function money(mixed $value, string $domain, string $field): string
+    private function money(mixed $value, string $domain, string $field, string $label): string
     {
         if ($value === null || $value === '') {
             return '0.00';
@@ -95,7 +95,7 @@ class TangoRowMapper
         }
 
         if (! is_int($value) && ! is_float($value) && ! (is_string($value) && is_numeric($value))) {
-            throw new RuntimeException('Tango '.$domain.' devolvió un '.$field.' inválido.');
+            throw new RuntimeException($label.' '.$domain.' devolvió un '.$field.' inválido.');
         }
 
         return number_format((float) $value, 2, '.', '');

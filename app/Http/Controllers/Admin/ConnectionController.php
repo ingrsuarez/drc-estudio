@@ -139,9 +139,14 @@ class ConnectionController extends Controller
     private function validateConnection(Request $request, Client $client, ConnectorManager $connectors, ?ClientConnection $connection = null): array
     {
         $creating = $connection === null;
-        $passwordRule = ($creating || $connection->connector !== 'tango')
-            ? 'required_if:connector,tango'
-            : 'nullable';
+        $sqlConnector = Rule::requiredIf(fn () => $this->isSqlConnector($request->input('connector')));
+        $passwordRule = Rule::requiredIf(function () use ($request, $creating, $connection) {
+            if (! $this->isSqlConnector($request->input('connector'))) {
+                return false;
+            }
+
+            return $creating || ! $this->isSqlConnector($connection->connector);
+        });
 
         $data = $request->validate([
             'name' => [
@@ -159,10 +164,10 @@ class ConnectionController extends Controller
             'api_key' => $creating
                 ? ['required_if:connector,labit', 'nullable', 'string', 'max:255']
                 : ['nullable', 'string', 'max:255'],
-            'host' => ['required_if:connector,tango', 'nullable', 'string', 'max:255', 'regex:/^[^;,\s]+$/'],
-            'port' => ['required_if:connector,tango', 'nullable', 'integer', 'between:1,65535'],
-            'database' => ['required_if:connector,tango', 'nullable', 'string', 'max:128', 'regex:/^[^;]+$/'],
-            'username' => ['required_if:connector,tango', 'nullable', 'string', 'max:128'],
+            'host' => [$sqlConnector, 'nullable', 'string', 'max:255', 'regex:/^[^;,\s]+$/'],
+            'port' => [$sqlConnector, 'nullable', 'integer', 'between:1,65535'],
+            'database' => [$sqlConnector, 'nullable', 'string', 'max:128', 'regex:/^[^;]+$/'],
+            'username' => [$sqlConnector, 'nullable', 'string', 'max:128'],
             'password' => [$passwordRule, 'nullable', 'string', 'max:255'],
             'queries' => ['nullable', 'array'],
             'queries.invoices' => ['nullable', 'string', 'max:5000'],
@@ -171,7 +176,7 @@ class ConnectionController extends Controller
             'queries.bank_movements' => ['nullable', 'string', 'max:5000'],
         ]);
 
-        if (($data['connector'] ?? '') === 'tango') {
+        if ($this->isSqlConnector($data['connector'] ?? '')) {
             $this->rejectUnsafeQueries($data['queries'] ?? []);
         }
 
@@ -216,7 +221,7 @@ class ConnectionController extends Controller
             return $config;
         }
 
-        if ($data['connector'] === 'tango') {
+        if ($this->isSqlConnector($data['connector'])) {
             $password = $data['password'] ?? null;
             $queries = [];
 
@@ -243,5 +248,10 @@ class ConnectionController extends Controller
         }
 
         return $existing;
+    }
+
+    private function isSqlConnector(mixed $connector): bool
+    {
+        return in_array($connector, ['tango', 'bejerman'], true);
     }
 }

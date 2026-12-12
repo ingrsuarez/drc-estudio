@@ -44,7 +44,7 @@
         </div>
     </div>
 
-    <div x-show="connector === 'tango'" class="space-y-4">
+    <div x-show="connector === 'tango' || connector === 'bejerman'" class="space-y-4">
         <p class="text-sm text-gray-600">Solo lectura. Un SELECT por dominio, con :from y :to. No se escribe en la base del cliente.</p>
 
         <div class="grid md:grid-cols-2 gap-4">
