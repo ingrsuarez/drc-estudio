@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Connectors\ConnectorManager;
+use App\Connectors\Tango\TangoQuery;
 use App\Http\Controllers\Controller;
 use App\Jobs\SyncClientConnectionJob;
 use App\Models\Client;
@@ -10,6 +11,7 @@ use App\Models\ClientConnection;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 use Throwable;
 
@@ -132,13 +134,16 @@ class ConnectionController extends Controller
     }
 
     /**
-     * @return array{name: string, connector: string, base_url: string|null, api_key: string|null}
+     * @return array<string, mixed>
      */
     private function validateConnection(Request $request, Client $client, ConnectorManager $connectors, ?ClientConnection $connection = null): array
     {
         $creating = $connection === null;
+        $passwordRule = ($creating || $connection->connector !== 'tango')
+            ? 'required_if:connector,tango'
+            : 'nullable';
 
-        return $request->validate([
+        $data = $request->validate([
             'name' => [
                 'required',
                 'string',
@@ -151,28 +156,92 @@ class ConnectionController extends Controller
             ],
             'connector' => ['required', 'string', Rule::in($connectors->keys())],
             'base_url' => ['required_if:connector,labit', 'nullable', 'url', 'max:255'],
-            'api_key' => [$creating ? 'required_if:connector,labit' : 'nullable', 'string', 'max:255'],
+            'api_key' => $creating
+                ? ['required_if:connector,labit', 'nullable', 'string', 'max:255']
+                : ['nullable', 'string', 'max:255'],
+            'host' => ['required_if:connector,tango', 'nullable', 'string', 'max:255', 'regex:/^[^;,\s]+$/'],
+            'port' => ['required_if:connector,tango', 'nullable', 'integer', 'between:1,65535'],
+            'database' => ['required_if:connector,tango', 'nullable', 'string', 'max:128', 'regex:/^[^;]+$/'],
+            'username' => ['required_if:connector,tango', 'nullable', 'string', 'max:128'],
+            'password' => [$passwordRule, 'nullable', 'string', 'max:255'],
+            'queries' => ['nullable', 'array'],
+            'queries.invoices' => ['nullable', 'string', 'max:5000'],
+            'queries.collections' => ['nullable', 'string', 'max:5000'],
+            'queries.payments' => ['nullable', 'string', 'max:5000'],
+            'queries.bank_movements' => ['nullable', 'string', 'max:5000'],
         ]);
+
+        if (($data['connector'] ?? '') === 'tango') {
+            $this->rejectUnsafeQueries($data['queries'] ?? []);
+        }
+
+        return $data;
     }
 
     /**
-     * @param  array{name: string, connector: string, base_url?: string|null, api_key?: string|null}  $data
+     * @param  array<string, mixed>  $queries
+     */
+    private function rejectUnsafeQueries(array $queries): void
+    {
+        $errors = [];
+
+        foreach (TangoQuery::DOMAINS as $domain) {
+            $sql = trim((string) ($queries[$domain] ?? ''));
+
+            if ($sql !== '' && ! TangoQuery::allows($sql)) {
+                $errors['queries.'.$domain] = 'La consulta tiene que ser un solo SELECT, con :from y :to, sin punto y coma ni órdenes de escritura.';
+            }
+        }
+
+        if ($errors !== []) {
+            throw ValidationException::withMessages($errors);
+        }
+    }
+
+    /**
+     * @param  array<string, mixed>  $data
      * @param  array<string, mixed>  $existing
      * @return array<string, mixed>
      */
     private function configFrom(array $data, array $existing): array
     {
-        if ($data['connector'] !== 'labit') {
-            return $existing;
+        if ($data['connector'] === 'labit') {
+            $config = [
+                'base_url' => rtrim((string) ($data['base_url'] ?? ''), '/'),
+            ];
+
+            $apiKey = $data['api_key'] ?? null;
+            $config['api_key'] = filled($apiKey) ? $apiKey : ($existing['api_key'] ?? null);
+
+            return $config;
         }
 
-        $config = $existing;
-        $config['base_url'] = rtrim((string) ($data['base_url'] ?? ''), '/');
+        if ($data['connector'] === 'tango') {
+            $password = $data['password'] ?? null;
+            $queries = [];
 
-        if (filled($data['api_key'] ?? null)) {
-            $config['api_key'] = $data['api_key'];
+            foreach (TangoQuery::DOMAINS as $domain) {
+                $sql = trim((string) ($data['queries'][$domain] ?? ''));
+
+                if ($sql === '') {
+                    $sql = trim((string) ($existing['queries'][$domain] ?? ''));
+                }
+
+                if ($sql !== '') {
+                    $queries[$domain] = $sql;
+                }
+            }
+
+            return [
+                'host' => $data['host'],
+                'port' => (int) $data['port'],
+                'database' => $data['database'],
+                'username' => $data['username'],
+                'password' => filled($password) ? $password : ($existing['password'] ?? ''),
+                'queries' => $queries,
+            ];
         }
 
-        return $config;
+        return $existing;
     }
 }

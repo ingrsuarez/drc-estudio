@@ -4,6 +4,22 @@ El formato sigue versiones con fecha. Cada entrada dice qué quedó disponible y
 
 ---
 
+## [v0.16.0] — 2026-12-12 — Conector Tango
+
+### Added
+
+- El estudio conecta Tango en solo lectura: host, base, usuario y un SELECT por dominio.
+- El sync trae facturas, cobranzas, pagos y bancos al warehouse con origen `tango`. El Financiero del mes los muestra.
+
+### Notes
+
+- La contraseña y las consultas quedan cifradas y no se vuelven a mostrar.
+- Un SELECT se rechaza si trae `;` o una orden de escritura. Esa consulta no se guarda.
+- No se adivinan las tablas de Delta y no se escribe en la base del cliente.
+- El cierre de esta versión es traer los datos. No hay checklist ni conciliación.
+
+---
+
 ## [v0.15.0] — 2026-12-12 — Calendario de vencimientos
 
 ### Added

@@ -4,6 +4,7 @@ namespace App\Connectors;
 
 use App\Connectors\Contracts\ErpConnector;
 use App\Connectors\Labit\LabitConnector;
+use App\Connectors\Tango\TangoConnector;
 use InvalidArgumentException;
 
 class ConnectorManager
@@ -11,8 +12,8 @@ class ConnectorManager
     /** @var array<string, class-string<ErpConnector>> */
     protected array $map = [
         'labit' => LabitConnector::class,
+        'tango' => TangoConnector::class,
         // 'bejerman' => BejermanConnector::class,
-        // 'tango' => TangoConnector::class,
         // 'arca' => ArcaConnector::class,
     ];
 
