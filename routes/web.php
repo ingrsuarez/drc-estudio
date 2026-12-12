@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\AgentController;
+use App\Http\Controllers\Admin\CashFlowController;
 use App\Http\Controllers\Admin\ClientController;
 use App\Http\Controllers\Admin\ClientImportController;
 use App\Http\Controllers\Admin\ClientUserController;
@@ -61,6 +62,8 @@ Route::middleware(['auth'])->group(function () {
                 ->name('dashboards.charts.destroy');
             Route::post('clients/{client}/dashboards/{dashboard}/order', DashboardOrderController::class)
                 ->name('dashboards.order');
+            Route::put('clients/{client}/dashboards/{dashboard}/cash', [CashFlowController::class, 'update'])
+                ->name('dashboards.cash');
         });
 
         Route::middleware('role:super_admin')->group(function () {

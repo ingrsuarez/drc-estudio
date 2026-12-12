@@ -33,6 +33,9 @@
         </p>
     @endif
 
+    @if ($cash ?? null)
+        @include('dashboards.cash')
+    @else
     @php
         $sections = app(\App\Services\DashboardLayout::class)->sections($dashboard, $metrics);
     @endphp
@@ -183,6 +186,7 @@
 
     @if (collect($metrics['widgets'])->every(fn ($w) => ($w['value'] ?? null) === 0.0 || ($w['value'] ?? null) === 0))
         <p class="note">Todavía no hay hechos sincronizados para este cliente. Los KPIs se llenarán cuando el conector ERP/ARCA haga sync.</p>
+    @endif
     @endif
 </body>
 </html>

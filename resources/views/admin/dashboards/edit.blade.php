@@ -84,11 +84,50 @@
                 </div>
             </form>
 
-            <section class="bg-white shadow-sm rounded-lg p-6 mt-6 space-y-6">
-                @if (session('status'))
-                    <div class="rounded-md bg-green-50 p-4 text-green-800">{{ session('status') }}</div>
-                @endif
+            @if (session('status'))
+                <div class="rounded-md bg-green-50 p-4 mt-6 text-green-800">{{ session('status') }}</div>
+            @endif
 
+            @if ($cash)
+                <form method="POST" action="{{ route('admin.dashboards.cash', [$client, $dashboard]) }}" class="bg-white shadow-sm rounded-lg p-6 mt-6 space-y-4">
+                    @csrf
+                    @method('PUT')
+                    <h3 class="font-semibold text-gray-900">13 semanas</h3>
+                    <p class="text-sm text-gray-600">Saldo de apertura: $ {{ number_format($cash['opening'], 2, ',', '.') }}</p>
+                    <x-input-error class="mt-2" :messages="$errors->get('weeks')" />
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full text-sm">
+                            <thead class="text-left text-gray-600">
+                                <tr>
+                                    <th class="py-2 pr-4">Semana</th>
+                                    <th class="py-2 pr-4">Entrada</th>
+                                    <th class="py-2">Salida</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach ($cash['weeks'] as $index => $week)
+                                    <tr>
+                                        <td class="py-2 pr-4">
+                                            {{ $week['week_start'] }}
+                                            <input type="hidden" name="weeks[{{ $index }}][week_start]" value="{{ $week['week_start'] }}">
+                                        </td>
+                                        <td class="py-2 pr-4">
+                                            <input name="weeks[{{ $index }}][expected_in]" type="number" min="0" step="0.01" value="{{ old('weeks.'.$index.'.expected_in', number_format($week['expected_in'], 2, '.', '')) }}" class="w-32 rounded-md border-gray-300">
+                                        </td>
+                                        <td class="py-2">
+                                            <input name="weeks[{{ $index }}][expected_out]" type="number" min="0" step="0.01" value="{{ old('weeks.'.$index.'.expected_out', number_format($week['expected_out'], 2, '.', '')) }}" class="w-32 rounded-md border-gray-300">
+                                        </td>
+                                    </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
+                    </div>
+                    <x-primary-button>Guardar caja</x-primary-button>
+                </form>
+            @endif
+
+            @if ($layout->chartMeasures($dashboard->definition->code) !== [])
+            <section class="bg-white shadow-sm rounded-lg p-6 mt-6 space-y-6">
                 <h3 class="font-semibold text-gray-900">Gráficos</h3>
                 <x-input-error class="mt-2" :messages="$errors->chart->get('title')" />
                 <x-input-error class="mt-2" :messages="$errors->chart->get('category')" />
@@ -118,6 +157,7 @@
                     <x-primary-button>Agregar</x-primary-button>
                 </form>
             </section>
+            @endif
 
             <section class="bg-white shadow-sm rounded-lg p-6 mt-6 space-y-3">
                 <h3 class="font-semibold text-gray-900">Orden en pantalla</h3>

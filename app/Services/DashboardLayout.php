@@ -82,6 +82,9 @@ class DashboardLayout
             'tax_due_total' => 'Obligaciones pendientes',
             'tax_obligations' => 'Vencimientos',
         ],
+        'caja' => [
+            'cash_13w' => 'Caja a 13 semanas',
+        ],
     ];
 
     /**
