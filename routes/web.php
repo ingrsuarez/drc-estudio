@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\AgentController;
 use App\Http\Controllers\Admin\ClientController;
+use App\Http\Controllers\Admin\ClientImportController;
 use App\Http\Controllers\Admin\ClientUserController;
 use App\Http\Controllers\Admin\ClientWarehouseController;
 use App\Http\Controllers\Admin\ConnectionController;
@@ -29,6 +30,11 @@ Route::middleware(['auth'])->group(function () {
 
         Route::get('clients/{client}/warehouse', ClientWarehouseController::class)
             ->name('clients.warehouse');
+
+        Route::get('clients/{client}/imports', [ClientImportController::class, 'index'])
+            ->name('clients.imports');
+        Route::post('clients/{client}/imports', [ClientImportController::class, 'store'])
+            ->name('clients.imports.store');
 
         Route::get('clients/{client}/users', [ClientUserController::class, 'index'])
             ->name('clients.users.index');
