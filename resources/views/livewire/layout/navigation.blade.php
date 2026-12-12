@@ -37,7 +37,15 @@ new class extends Component
                         <x-nav-link :href="route('admin.clients.index')" :active="request()->routeIs('admin.clients.*')" wire:navigate>
                             Clientes
                         </x-nav-link>
+                        <x-nav-link :href="route('admin.tax-dues.index')" :active="request()->routeIs('admin.tax-dues.*')" wire:navigate>
+                            Vencimientos
+                        </x-nav-link>
                     @endhasanyrole
+                    @if (auth()->user()->isClientUser())
+                        <x-nav-link :href="route('tax-dues.index')" :active="request()->routeIs('tax-dues.index')" wire:navigate>
+                            Vencimientos
+                        </x-nav-link>
+                    @endif
                     @role('super_admin')
                         <x-nav-link :href="route('admin.agents.index')" :active="request()->routeIs('admin.agents.*')" wire:navigate>
                             Agentes
@@ -98,7 +106,15 @@ new class extends Component
                 <x-responsive-nav-link :href="route('admin.clients.index')" :active="request()->routeIs('admin.clients.*')" wire:navigate>
                     Clientes
                 </x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('admin.tax-dues.index')" :active="request()->routeIs('admin.tax-dues.*')" wire:navigate>
+                    Vencimientos
+                </x-responsive-nav-link>
             @endhasanyrole
+            @if (auth()->user()->isClientUser())
+                <x-responsive-nav-link :href="route('tax-dues.index')" :active="request()->routeIs('tax-dues.index')" wire:navigate>
+                    Vencimientos
+                </x-responsive-nav-link>
+            @endif
             @role('super_admin')
                 <x-responsive-nav-link :href="route('admin.agents.index')" :active="request()->routeIs('admin.agents.*')" wire:navigate>
                     Agentes
