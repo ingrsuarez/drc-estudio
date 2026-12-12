@@ -1,7 +1,7 @@
 # ROADMAP — DRC Estudio
 
 > Versiones planificadas, en progreso y completadas.
-> Última actualización: 2026-12-12 — **v0.14.0** en `main`. La cola sigue en v0.15.0.
+> Última actualización: 2026-12-12 — **v0.15.0** en `main`. La cola sigue en v0.16.0.
 
 ---
 
@@ -35,6 +35,7 @@ La rama de integración es `main`. La cola vive en `agent-bootstrap/prompts/`.
 | v0.12.0 | Lectura del warehouse | 2026-12-12 | El estudio ve facturas, cobranzas, pagos y bancos, fila por fila. |
 | v0.13.0 | Importación CSV | 2026-12-12 | El estudio carga un CSV. El mismo identificador actualiza la fila. |
 | v0.14.0 | Caja a 13 semanas | 2026-12-12 | El saldo sale de los bancos. El estudio carga lo esperado. El cliente ve el faltante. |
+| v0.15.0 | Calendario de vencimientos | 2026-12-12 | El estudio carga las fechas. El cliente ve las de la terminación de su CUIT. |
 
 ---
 
@@ -47,13 +48,7 @@ La rama de integración es `main`. La cola vive en `agent-bootstrap/prompts/`.
 
 ## Planificado
 
-La primera versión que pidió el cliente es: cierre mensual con Tango en solo lectura, caja a 13 semanas, tablero del cliente con login y PDF, y calendario de vencimientos por CUIT. El tablero y el PDF ya están. No hay conexión a ARCA ni claves fiscales.
-
-### Estudio, datos y tableros
-
-| Versión | Nombre | Estado | Prompt | Notas |
-|---|---|---|---|---|
-| v0.15.0 | Calendario de vencimientos | 📋 Lista | `pendientes/v0.15.0-calendario-vencimientos.md` | ARCA, rentas y Convenio, por terminación de CUIT. El estudio carga las fechas. |
+La primera versión que pidió el cliente es: cierre mensual con Tango en solo lectura, caja a 13 semanas, tablero del cliente con login y PDF, y calendario de vencimientos por CUIT. El tablero, el PDF, la caja y el calendario ya están. Falta el cierre con Tango en solo lectura. No hay conexión a ARCA ni claves fiscales.
 
 ### Conectores de solo lectura
 
@@ -68,7 +63,6 @@ La primera versión que pidió el cliente es: cierre mensual con Tango en solo l
 
 | Versión | Nombre | Prompt |
 |---|---|---|
-| v0.15.0 | Calendario de vencimientos | `agent-bootstrap/prompts/pendientes/v0.15.0-calendario-vencimientos.md` |
 | v0.16.0 | Conector Tango | `agent-bootstrap/prompts/pendientes/v0.16.0-conector-tango.md` |
 | v0.17.0 | Conector Bejerman | `agent-bootstrap/prompts/pendientes/v0.17.0-conector-bejerman.md` |
 
@@ -86,9 +80,9 @@ La primera versión que pidió el cliente es: cierre mensual con Tango en solo l
 ## Progreso general
 
 ```
-Completadas:    v0.1.0 a v0.14.0
-Cola de prompts: v0.15.0 a v0.17.0
-Siguiente:      ejecutar v0.15.0, calendario de vencimientos
+Completadas:    v0.1.0 a v0.15.0
+Cola de prompts: v0.16.0 a v0.17.0
+Siguiente:      ejecutar v0.16.0, conector Tango
 ```
 
 ---
