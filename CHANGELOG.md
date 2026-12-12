@@ -4,6 +4,21 @@ El formato sigue versiones con fecha. Cada entrada dice qué quedó disponible y
 
 ---
 
+## [v0.13.0] — 2026-12-12 — Importación CSV
+
+### Added
+
+- El estudio importa un CSV de facturas, cobranzas, pagos o bancos al cliente.
+- El mismo identificador vuelve a importarse y actualiza la fila.
+
+### Notes
+
+- Si el archivo está mal, no se escribe ninguna fila. El error nombra la columna o la fila.
+- Solo CSV. La fecha es AAAA-MM-DD y los importes usan punto decimal.
+- No se escribe en el ERP del cliente.
+
+---
+
 ## [v0.12.0] — 2026-12-12 — Lectura del warehouse
 
 ### Added

@@ -5,6 +5,9 @@
 
     <div class="py-12">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-6">
+            @if (session('status'))
+                <div class="rounded-md bg-green-50 p-4 text-green-800">{{ session('status') }}</div>
+            @endif
             @foreach ([
                 ['title' => 'Facturas', 'rows' => $invoices, 'date' => 'issued_on', 'party' => 'counterparty_name', 'partyLabel' => 'Contraparte', 'money' => 'total'],
                 ['title' => 'Cobranzas', 'rows' => $collections, 'date' => 'collected_on', 'party' => 'counterparty_name', 'partyLabel' => 'Contraparte', 'money' => 'amount'],
