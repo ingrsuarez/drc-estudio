@@ -1,7 +1,7 @@
 # STATUS — DRC Estudio
 
 > Foto rápida para los agentes. El plan está en `ROADMAP.md` y el detalle técnico en `BLUEPRINT.md`.
-> Última actualización: 2026-12-11 — **v0.10.0** en `main`. Hay siete prompts en cola. El primero es v0.11.0.
+> Última actualización: 2026-12-12 — **v0.11.0** en `main`. Hay seis prompts en cola. El primero es v0.12.0.
 
 ---
 
@@ -9,11 +9,11 @@
 
 | Campo | Valor |
 |---|---|
-| Versión actual | **v0.10.0** |
-| Última completada | **v0.10.0** — Usuarios del cliente |
+| Versión actual | **v0.11.0** |
+| Última completada | **v0.11.0** — Sync programado |
 | En proceso | — |
-| Próxima recomendada | **v0.11.0** — Sync programado |
-| Pendientes en cola | 7 |
+| Próxima recomendada | **v0.12.0** — Lectura del warehouse |
+| Pendientes en cola | 6 |
 | Rama de integración | `main` |
 
 ---
@@ -22,7 +22,6 @@
 
 | Versión | Nombre | Archivo |
 |---|---|---|
-| v0.11.0 | Sync programado | `agent-bootstrap/prompts/pendientes/v0.11.0-sync-programado.md` |
 | v0.12.0 | Lectura del warehouse | `agent-bootstrap/prompts/pendientes/v0.12.0-lectura-warehouse.md` |
 | v0.13.0 | Importación CSV | `agent-bootstrap/prompts/pendientes/v0.13.0-importacion-csv.md` |
 | v0.14.0 | Caja a 13 semanas | `agent-bootstrap/prompts/pendientes/v0.14.0-caja-13-semanas.md` |
@@ -36,6 +35,7 @@ No hay prompts en `en_proceso/`.
 
 | Versión | Nombre | Fecha | Notas |
 |---|---|---|---|
+| v0.11.0 | Sync programado | 2026-12-12 | Labit activo se encola todos los días a las 06:00 de Argentina. |
 | v0.10.0 | Usuarios del cliente | 2026-12-11 | El estudio crea el usuario. Ese usuario ve los tableros de su cliente. |
 | v0.9.0 | Orden del tablero | 2026-12-10 | El propietario sube o baja bloques y gráficos. El cliente ve ese orden. |
 | v0.8.0 | API de agentes | 2026-12-09 | El propietario crea un agente, le asigna permisos y le entrega un token. La API lee los tableros que ese permiso habilita. |

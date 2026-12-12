@@ -1,7 +1,7 @@
 # ROADMAP — DRC Estudio
 
 > Versiones planificadas, en progreso y completadas.
-> Última actualización: 2026-12-11 — **v0.10.0** en `main`. La cola sigue en v0.11.0.
+> Última actualización: 2026-12-12 — **v0.11.0** en `main`. La cola sigue en v0.12.0.
 
 ---
 
@@ -31,6 +31,7 @@ La rama de integración es `main`. La cola vive en `agent-bootstrap/prompts/`.
 | v0.8.0 | API de agentes | 2026-12-09 | El propietario habilita un agente con token. Lee clientes y tableros según el permiso. No crea ni sincroniza. |
 | v0.9.0 | Orden del tablero | 2026-12-10 | El propietario ordena bloques y gráficos. El cliente, el PDF y la API respetan ese orden. |
 | v0.10.0 | Usuarios del cliente | 2026-12-11 | El estudio crea `client_admin` o `client_viewer`. Ese usuario ve los tableros de su cliente. |
+| v0.11.0 | Sync programado | 2026-12-12 | Labit activo se encola todos los días a las 06:00 de Argentina. El botón sigue. |
 
 ---
 
@@ -49,7 +50,6 @@ La primera versión que pidió el cliente es: cierre mensual con Tango en solo l
 
 | Versión | Nombre | Estado | Prompt | Notas |
 |---|---|---|---|---|
-| v0.11.0 | Sync programado | 📋 Lista | `pendientes/v0.11.0-sync-programado.md` | Labit activo, todos los días a las 06:00 de Argentina. El botón sigue. |
 | v0.12.0 | Lectura del warehouse | 📋 Lista | `pendientes/v0.12.0-lectura-warehouse.md` | El estudio ve facturas, cobranzas, pagos y bancos, fila por fila. |
 | v0.13.0 | Importación CSV | 📋 Lista | `pendientes/v0.13.0-importacion-csv.md` | El estudio carga la exportación del ERP. No se escribe en la base del cliente. |
 | v0.14.0 | Caja a 13 semanas | 📋 Lista | `pendientes/v0.14.0-caja-13-semanas.md` | El saldo sale de los bancos. El estudio carga lo esperado. El cliente ve el faltante y el PDF. |
@@ -68,7 +68,6 @@ La primera versión que pidió el cliente es: cierre mensual con Tango en solo l
 
 | Versión | Nombre | Prompt |
 |---|---|---|
-| v0.11.0 | Sync programado | `agent-bootstrap/prompts/pendientes/v0.11.0-sync-programado.md` |
 | v0.12.0 | Lectura del warehouse | `agent-bootstrap/prompts/pendientes/v0.12.0-lectura-warehouse.md` |
 | v0.13.0 | Importación CSV | `agent-bootstrap/prompts/pendientes/v0.13.0-importacion-csv.md` |
 | v0.14.0 | Caja a 13 semanas | `agent-bootstrap/prompts/pendientes/v0.14.0-caja-13-semanas.md` |
@@ -90,9 +89,9 @@ La primera versión que pidió el cliente es: cierre mensual con Tango en solo l
 ## Progreso general
 
 ```
-Completadas:    v0.1.0 a v0.10.0
-Cola de prompts: v0.11.0 a v0.17.0
-Siguiente:      ejecutar v0.11.0, sync programado
+Completadas:    v0.1.0 a v0.11.0
+Cola de prompts: v0.12.0 a v0.17.0
+Siguiente:      ejecutar v0.12.0, lectura del warehouse
 ```
 
 ---
