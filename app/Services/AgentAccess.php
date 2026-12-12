@@ -18,6 +18,7 @@ class AgentAccess
         'dashboards.configure',
         'dashboard.financiero.view',
         'dashboard.impuestos.view',
+        'dashboard.caja.view',
     ];
 
     /** @var array<string, string> */
@@ -29,6 +30,7 @@ class AgentAccess
         'dashboards.configure' => 'Configurar tableros',
         'dashboard.financiero.view' => 'Ver financiero',
         'dashboard.impuestos.view' => 'Ver impuestos',
+        'dashboard.caja.view' => 'Ver caja',
     ];
 
     /**

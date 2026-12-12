@@ -7,6 +7,7 @@ use App\Models\Client;
 use App\Models\ClientDashboard;
 use App\Models\ClientDashboardEntitlement;
 use App\Models\DashboardDefinition;
+use App\Services\CashFlowForecast;
 use App\Services\DashboardFilterOptions;
 use App\Services\DashboardLayout;
 use Illuminate\Http\RedirectResponse;
@@ -68,6 +69,9 @@ class EntitlementController extends Controller
             'layout' => $layout,
             'widgets' => $layout->widgetsFor($dashboard->definition->code),
             'filterChoices' => $choices,
+            'cash' => $dashboard->definition->code === 'caja'
+                ? app(CashFlowForecast::class)->present($client)
+                : null,
         ]);
     }
 

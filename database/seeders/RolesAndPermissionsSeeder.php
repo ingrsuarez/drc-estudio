@@ -21,6 +21,7 @@ class RolesAndPermissionsSeeder extends Seeder
             'dashboards.configure',
             'dashboard.financiero.view',
             'dashboard.impuestos.view',
+            'dashboard.caja.view',
         ];
 
         foreach ($permissions as $permission) {
@@ -35,15 +36,18 @@ class RolesAndPermissionsSeeder extends Seeder
             'dashboards.configure',
             'dashboard.financiero.view',
             'dashboard.impuestos.view',
+            'dashboard.caja.view',
         ]);
         Role::findOrCreate('client_admin')->syncPermissions([
             'users.manage',
             'dashboard.financiero.view',
             'dashboard.impuestos.view',
+            'dashboard.caja.view',
         ]);
         Role::findOrCreate('client_viewer')->syncPermissions([
             'dashboard.financiero.view',
             'dashboard.impuestos.view',
+            'dashboard.caja.view',
         ]);
         Role::findOrCreate('agent');
     }

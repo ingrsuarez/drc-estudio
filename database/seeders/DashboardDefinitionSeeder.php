@@ -42,5 +42,20 @@ class DashboardDefinitionSeeder extends Seeder
                 ],
             ]
         );
+
+        DashboardDefinition::updateOrCreate(
+            ['code' => 'caja'],
+            [
+                'name' => 'Caja',
+                'description' => 'Flujo de caja a 13 semanas',
+                'permission_name' => 'dashboard.caja.view',
+                'is_template' => true,
+                'layout' => [
+                    'widgets' => [
+                        ['type' => 'table', 'key' => 'cash_13w', 'title' => 'Caja a 13 semanas'],
+                    ],
+                ],
+            ]
+        );
     }
 }

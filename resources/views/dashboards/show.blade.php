@@ -26,6 +26,11 @@
                 </p>
             @endif
 
+            @if ($cash ?? null)
+                <div class="bg-white shadow-sm rounded-lg p-6 overflow-x-auto">
+                    @include('dashboards.cash')
+                </div>
+            @else
             @php
                 $sections = app(\App\Services\DashboardLayout::class)->sections($dashboard, $metrics);
             @endphp
@@ -164,6 +169,7 @@
                 <div class="bg-amber-50 text-amber-900 rounded-lg p-4 text-sm">
                     Todavía no hay hechos sincronizados para este cliente. Los KPIs se llenarán cuando el conector ERP/ARCA haga sync.
                 </div>
+            @endif
             @endif
         </div>
     </div>

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\ClientDashboard;
+use App\Services\CashFlowForecast;
 use App\Services\DashboardMetricsService;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
@@ -20,6 +21,7 @@ class ClientDashboardController extends Controller
         return view('dashboards.show', [
             'dashboard' => $dashboard,
             'metrics' => $metrics->forDashboard($dashboard),
+            'cash' => $this->cash($dashboard),
         ]);
     }
 
@@ -30,12 +32,25 @@ class ClientDashboardController extends Controller
         $document = Pdf::loadView('dashboards.pdf', [
             'dashboard' => $dashboard,
             'metrics' => $metrics->forDashboard($dashboard),
+            'cash' => $this->cash($dashboard),
         ])->setPaper('a4');
 
         $name = Str::slug($dashboard->title);
         $name = $name !== '' ? $name : 'tablero';
 
         return $document->download($name.'.pdf');
+    }
+
+    /**
+     * @return array{opening: float, shortfall: bool, weeks: list<array{week_start: string, expected_in: float, expected_out: float, balance: float}>}|null
+     */
+    private function cash(ClientDashboard $dashboard): ?array
+    {
+        if ($dashboard->definition->code !== 'caja') {
+            return null;
+        }
+
+        return app(CashFlowForecast::class)->present($dashboard->client);
     }
 
     private function ensureVisible(Request $request, ClientDashboard $dashboard): void

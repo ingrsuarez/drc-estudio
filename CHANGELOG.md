@@ -4,6 +4,21 @@ El formato sigue versiones con fecha. Cada entrada dice qué quedó disponible y
 
 ---
 
+## [v0.14.0] — 2026-12-12 — Caja a 13 semanas
+
+### Added
+
+- El estudio arma un tablero de caja. El saldo de apertura sale de los bancos y el estudio carga lo esperado en cada semana.
+- Si el saldo acumulado queda en rojo, el cliente ve «Faltante de caja» y lo mismo sale en el PDF.
+
+### Notes
+
+- Las semanas se calculan en hora de Argentina. La zona de la aplicación no cambia.
+- El cliente no carga los números.
+- Hay que correr la migración `cash_flow_entries` y volver a sembrar los permisos.
+
+---
+
 ## [v0.13.0] — 2026-12-12 — Importación CSV
 
 ### Added
