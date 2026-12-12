@@ -1,7 +1,7 @@
 # STATUS — DRC Estudio
 
 > Foto rápida para los agentes. El plan está en `ROADMAP.md` y el detalle técnico en `BLUEPRINT.md`.
-> Última actualización: 2026-12-12 — **v0.16.0** en `main`. Hay un prompt en cola. El primero es v0.17.0.
+> Última actualización: 2026-12-12 — **v0.17.0** en `main`. No quedan prompts en cola.
 
 ---
 
@@ -9,11 +9,11 @@
 
 | Campo | Valor |
 |---|---|
-| Versión actual | **v0.16.0** |
-| Última completada | **v0.16.0** — Conector Tango |
+| Versión actual | **v0.17.0** |
+| Última completada | **v0.17.0** — Conector Bejerman |
 | En proceso | — |
-| Próxima recomendada | **v0.17.0** — Conector Bejerman |
-| Pendientes en cola | 1 |
+| Próxima recomendada | — |
+| Pendientes en cola | 0 |
 | Rama de integración | `main` |
 
 ---
@@ -22,14 +22,14 @@
 
 | Versión | Nombre | Archivo |
 |---|---|---|
-| v0.17.0 | Conector Bejerman | `agent-bootstrap/prompts/pendientes/v0.17.0-conector-bejerman.md` |
 
-No hay prompts en `en_proceso/`.
+No hay prompts en `pendientes/` ni en `en_proceso/`.
 
 ### Completadas
 
 | Versión | Nombre | Fecha | Notas |
 |---|---|---|---|
+| v0.17.0 | Conector Bejerman | 2026-12-12 | Misma regla que Tango. El mismo identificador no pisa la fila de Tango. |
 | v0.16.0 | Conector Tango | 2026-12-12 | Un SELECT por dominio. La contraseña no se vuelve a mostrar. El Financiero ve esas filas. |
 | v0.15.0 | Calendario de vencimientos | 2026-12-12 | El cliente ve las fechas de la terminación de su CUIT. El estudio las carga. |
 | v0.14.0 | Caja a 13 semanas | 2026-12-12 | El cliente ve el faltante cuando el saldo de las semanas queda en rojo. |

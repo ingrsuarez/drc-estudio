@@ -1,7 +1,7 @@
 # ROADMAP — DRC Estudio
 
 > Versiones planificadas, en progreso y completadas.
-> Última actualización: 2026-12-12 — **v0.16.0** en `main`. La cola sigue en v0.17.0.
+> Última actualización: 2026-12-12 — **v0.17.0** en `main`. La cola de prompts quedó vacía.
 
 ---
 
@@ -37,6 +37,7 @@ La rama de integración es `main`. La cola vive en `agent-bootstrap/prompts/`.
 | v0.14.0 | Caja a 13 semanas | 2026-12-12 | El saldo sale de los bancos. El estudio carga lo esperado. El cliente ve el faltante. |
 | v0.15.0 | Calendario de vencimientos | 2026-12-12 | El estudio carga las fechas. El cliente ve las de la terminación de su CUIT. |
 | v0.16.0 | Conector Tango | 2026-12-12 | Un SELECT por dominio, usuario de lectura. El Financiero muestra el mes. |
+| v0.17.0 | Conector Bejerman | 2026-12-12 | La misma regla que Tango. El mismo identificador no pisa la fila de Tango. |
 
 ---
 
@@ -49,21 +50,15 @@ La rama de integración es `main`. La cola vive en `agent-bootstrap/prompts/`.
 
 ## Planificado
 
-La primera versión que pidió el cliente es: cierre mensual con Tango en solo lectura, caja a 13 semanas, tablero del cliente con login y PDF, y calendario de vencimientos por CUIT. El tablero, el PDF, la caja, el calendario y la lectura de Tango ya están. No hay conexión a ARCA ni claves fiscales.
+La primera versión que pidió el cliente está en `main`: tablero con login y PDF, caja a 13 semanas, calendario por CUIT, y lectura de Tango y Bejerman. Quien exporta Excel sigue con el CSV. No hay conexión a ARCA ni claves fiscales.
 
-### Conectores de solo lectura
-
-| Versión | Nombre | Estado | Prompt | Notas |
-|---|---|---|---|---|
-| v0.17.0 | Conector Bejerman | 📋 Lista | `pendientes/v0.17.0-conector-bejerman.md` | La misma regla que Tango. El CSV sigue sirviendo para quien exporta Excel. |
+No quedan prompts en la cola.
 
 ---
 
 ## Backlog activo
 
-| Versión | Nombre | Prompt |
-|---|---|---|
-| v0.17.0 | Conector Bejerman | `agent-bootstrap/prompts/pendientes/v0.17.0-conector-bejerman.md` |
+No hay versiones planificadas.
 
 ---
 
@@ -79,9 +74,9 @@ La primera versión que pidió el cliente es: cierre mensual con Tango en solo l
 ## Progreso general
 
 ```
-Completadas:    v0.1.0 a v0.16.0
-Cola de prompts: v0.17.0
-Siguiente:      ejecutar v0.17.0, conector Bejerman
+Completadas:    v0.1.0 a v0.17.0
+Cola de prompts: vacía
+Siguiente:      definir la próxima versión en una sesión de planificación
 ```
 
 ---
