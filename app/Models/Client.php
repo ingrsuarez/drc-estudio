@@ -39,4 +39,15 @@ class Client extends Model
     {
         return $this->status === 'active';
     }
+
+    public function cuitEnding(): ?int
+    {
+        $digits = preg_replace('/\D/', '', (string) $this->cuit);
+
+        if ($digits === null || $digits === '') {
+            return null;
+        }
+
+        return (int) substr($digits, -1);
+    }
 }

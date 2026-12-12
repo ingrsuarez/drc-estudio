@@ -4,6 +4,22 @@ El formato sigue versiones con fecha. Cada entrada dice qué quedó disponible y
 
 ---
 
+## [v0.15.0] — 2026-12-12 — Calendario de vencimientos
+
+### Added
+
+- El estudio carga vencimientos de ARCA, rentas y Convenio Multilateral por terminación de CUIT.
+- El cliente ve, de hoy en adelante, solo las fechas que coinciden con el último dígito de su CUIT.
+
+### Notes
+
+- No se consulta ARCA y no se pide una clave fiscal. No hay fechas oficiales sembradas.
+- El día de corte es el de Argentina. La zona de la aplicación no cambia.
+- Si el cliente no tiene CUIT, la pantalla lo dice y no muestra fechas de otra terminación.
+- Hay que correr la migración `tax_due_dates`.
+
+---
+
 ## [v0.14.0] — 2026-12-12 — Caja a 13 semanas
 
 ### Added
