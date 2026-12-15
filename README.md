@@ -43,3 +43,7 @@ Usuarios demo (password: `password`):
 2. Warehouse sync + conector Labit
 3. Bejerman + Tango
 4. ARCA + plantilla Impuestos + editor de widgets
+
+## Agentes
+
+Las reglas y el ciclo de trabajo de los agentes están en [`.agents/`](.agents/), en particular [`.agents/AgenteProgramador/AGENTE_WORKFLOW.md`](.agents/AgenteProgramador/AGENTE_WORKFLOW.md). La cola de prompts vive en `agent-bootstrap/prompts/`. La rama de integración es `main`.

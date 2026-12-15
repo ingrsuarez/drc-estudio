@@ -4,6 +4,19 @@ El formato sigue versiones con fecha. Cada entrada dice qué quedó disponible y
 
 ---
 
+## [docs] — 2026-12-15 — Carpeta `.agents`
+
+### Added
+
+- La carpeta `.agents/` queda en `main`: reglas, workflow del programador, CEO, PM, QA, reviewer, designer y skills de UI.
+
+### Notes
+
+- No es una versión de producto y no cambia el tag `v0.17.0`.
+- No agrega CI.
+
+---
+
 ## [v0.17.0] — 2026-12-12 — Conector Bejerman
 
 ### Added

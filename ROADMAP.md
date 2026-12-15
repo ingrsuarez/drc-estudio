@@ -1,7 +1,7 @@
 # ROADMAP — DRC Estudio
 
 > Versiones planificadas, en progreso y completadas.
-> Última actualización: 2026-12-12 — **v0.17.0** en `main`. La cola de prompts quedó vacía.
+> Última actualización: 2026-12-15 — **v0.17.0** en `main`. La cola de prompts quedó vacía. La carpeta `.agents` ya está en `main`.
 
 ---
 

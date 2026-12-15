@@ -1,7 +1,7 @@
 # STATUS — DRC Estudio
 
 > Foto rápida para los agentes. El plan está en `ROADMAP.md` y el detalle técnico en `BLUEPRINT.md`.
-> Última actualización: 2026-12-12 — **v0.17.0** en `main`. No quedan prompts en cola.
+> Última actualización: 2026-12-15 — **v0.17.0** en `main`. No quedan prompts en cola. La carpeta `.agents` ya está en `main`.
 
 ---
 
@@ -14,7 +14,7 @@
 | En proceso | — |
 | Próxima recomendada | — |
 | Pendientes en cola | 0 |
-| Rama de integración | `main` |
+| Rama de integración | `main` (no hay `develop`; crearla es decisión de Rodrigo) |
 
 ---
 
