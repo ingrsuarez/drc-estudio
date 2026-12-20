@@ -4,7 +4,7 @@ El formato sigue versiones con fecha. Cada entrada dice qué quedó disponible y
 
 ---
 
-## [v0.18.0] — en proceso — Conciliación bancaria
+## [v0.18.0] — en revisión — Conciliación bancaria
 
 ### Added
 
@@ -12,8 +12,9 @@ El formato sigue versiones con fecha. Cada entrada dice qué quedó disponible y
 
 ### Notes
 
-- En proceso en `feature/v0.18.0-conciliacion-bancaria`. No está mergeado. No hay tag.
+- En revisión. El PR apunta a `main`. No está mergeado. No hay tag.
 - No escribe en el banco ni en el ERP.
+- Hace falta `php artisan migrate --force`. No hay seeder nuevo.
 
 ---
 

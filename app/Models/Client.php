@@ -35,6 +35,11 @@ class Client extends Model
         return $this->hasMany(ClientDashboardEntitlement::class);
     }
 
+    public function reconciliations(): HasMany
+    {
+        return $this->hasMany(BankReconciliation::class);
+    }
+
     public function isActive(): bool
     {
         return $this->status === 'active';

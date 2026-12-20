@@ -1,7 +1,7 @@
 # STATUS — DRC Estudio
 
 > Foto rápida para los agentes. El plan está en `ROADMAP.md` y el detalle técnico en `BLUEPRINT.md`.
-> Última actualización: 2026-12-20 — **v0.17.0** en `main`. **v0.18.0** Conciliación bancaria está en proceso.
+> Última actualización: 2026-12-20 — **v0.17.0** en `main`. **v0.18.0** Conciliación bancaria está en revisión. Esperando Reviewer, Diego y merge de Rodrigo.
 
 ---
 
@@ -11,8 +11,8 @@
 |---|---|
 | Versión actual | **v0.17.0** |
 | Última completada | **v0.17.0** — Conector Bejerman |
-| En proceso | **v0.18.0** — Conciliación bancaria |
-| Próxima recomendada | **v0.18.0** |
+| En proceso | **v0.18.0** — Conciliación bancaria (en revisión, PR pendiente) |
+| Próxima recomendada | Esperar el merge de v0.18.0 |
 | Pendientes en cola | 0 |
 | Rama de integración | `main` (no hay `develop`; crearla es decisión de Rodrigo) |
 

@@ -32,6 +32,7 @@
                                     <a class="text-indigo-600 hover:underline" href="{{ route('admin.connections.index', $client) }}">Conexiones</a>
                                     <a class="text-indigo-600 hover:underline" href="{{ route('admin.clients.warehouse', $client) }}">Datos</a>
                                     <a class="text-indigo-600 hover:underline" href="{{ route('admin.clients.imports', $client) }}">Importar</a>
+                                    <a class="text-indigo-600 hover:underline" href="{{ route('admin.clients.reconciliation', $client) }}">Conciliar</a>
                                     <a class="text-indigo-600 hover:underline" href="{{ route('admin.entitlements.index', $client) }}">Tableros</a>
                                     <a class="text-indigo-600 hover:underline" href="{{ route('admin.clients.users.index', $client) }}">Usuarios</a>
                                     <a class="text-gray-700 hover:underline" href="{{ route('admin.clients.edit', $client) }}">Editar</a>
