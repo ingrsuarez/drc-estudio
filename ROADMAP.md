@@ -45,7 +45,7 @@ La rama de integración es `main`. La cola vive en `agent-bootstrap/prompts/`.
 
 | Versión | Nombre | Estado | Rama |
 |---|---|---|---|
-| v0.18.0 | Conciliación bancaria | En revisión (PR pendiente) | `feature/v0.18.0-conciliacion-bancaria` |
+| v0.18.0 | Conciliación bancaria | En revisión (PR #2) | `feature/v0.18.0-conciliacion-bancaria` |
 
 ---
 

@@ -11,7 +11,7 @@
 |---|---|
 | Versión actual | **v0.17.0** |
 | Última completada | **v0.17.0** — Conector Bejerman |
-| En proceso | **v0.18.0** — Conciliación bancaria (en revisión, PR pendiente) |
+| En proceso | **v0.18.0** — Conciliación bancaria (en revisión, PR #2) |
 | Próxima recomendada | Esperar el merge de v0.18.0 |
 | Pendientes en cola | 0 |
 | Rama de integración | `main` (no hay `develop`; crearla es decisión de Rodrigo) |
