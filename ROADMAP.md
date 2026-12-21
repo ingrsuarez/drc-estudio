@@ -1,7 +1,7 @@
 # ROADMAP — DRC Estudio
 
 > Versiones planificadas, en progreso y completadas.
-> Última actualización: 2026-12-15 — **v0.17.0** en `main`. La cola de prompts quedó vacía. La carpeta `.agents` ya está en `main`.
+> Última actualización: 2026-12-20 — **v0.17.0** en `main`. **v0.18.0** Conciliación bancaria está en revisión.
 
 ---
 
@@ -45,6 +45,7 @@ La rama de integración es `main`. La cola vive en `agent-bootstrap/prompts/`.
 
 | Versión | Nombre | Estado | Rama |
 |---|---|---|---|
+| v0.18.0 | Conciliación bancaria | En revisión (PR #2) | `feature/v0.18.0-conciliacion-bancaria` |
 
 ---
 
@@ -52,7 +53,7 @@ La rama de integración es `main`. La cola vive en `agent-bootstrap/prompts/`.
 
 La primera versión que pidió el cliente está en `main`: tablero con login y PDF, caja a 13 semanas, calendario por CUIT, y lectura de Tango y Bejerman. Quien exporta Excel sigue con el CSV. No hay conexión a ARCA ni claves fiscales.
 
-No quedan prompts en la cola.
+**v0.18.0** Conciliación bancaria está en revisión. El estudio empareja movimientos de banco con cobranzas y pagos del mes. Lo que no matchea queda a la vista. No se escribe en el banco ni en el ERP.
 
 ---
 
@@ -75,8 +76,8 @@ No hay versiones planificadas.
 
 ```
 Completadas:    v0.1.0 a v0.17.0
-Cola de prompts: vacía
-Siguiente:      definir la próxima versión en una sesión de planificación
+Cola de prompts: v0.18.0 en revisión
+Siguiente:      esperar Reviewer, Diego y merge de Rodrigo
 ```
 
 ---

@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\AgentController;
+use App\Http\Controllers\Admin\BankReconciliationController;
 use App\Http\Controllers\Admin\CashFlowController;
 use App\Http\Controllers\Admin\ClientController;
 use App\Http\Controllers\Admin\ClientImportController;
@@ -45,6 +46,14 @@ Route::middleware(['auth'])->group(function () {
             ->name('clients.imports');
         Route::post('clients/{client}/imports', [ClientImportController::class, 'store'])
             ->name('clients.imports.store');
+
+        Route::get('clients/{client}/reconciliation', [BankReconciliationController::class, 'index'])
+            ->name('clients.reconciliation');
+        Route::post('clients/{client}/reconciliation', [BankReconciliationController::class, 'store'])
+            ->name('clients.reconciliation.store');
+        Route::delete('clients/{client}/reconciliation/{reconciliation}', [BankReconciliationController::class, 'destroy'])
+            ->name('clients.reconciliation.destroy')
+            ->scopeBindings();
 
         Route::get('clients/{client}/users', [ClientUserController::class, 'index'])
             ->name('clients.users.index');

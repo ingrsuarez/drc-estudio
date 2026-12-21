@@ -4,6 +4,20 @@ El formato sigue versiones con fecha. Cada entrada dice qué quedó disponible y
 
 ---
 
+## [v0.18.0] — en revisión — Conciliación bancaria
+
+### Added
+
+- El estudio empareja movimientos de banco con cobranzas y pagos del mes. Lo que no matchea queda a la vista.
+
+### Notes
+
+- En revisión. El PR apunta a `main`. No está mergeado. No hay tag.
+- No escribe en el banco ni en el ERP.
+- Hace falta `php artisan migrate --force`. No hay seeder nuevo.
+
+---
+
 ## [docs] — 2026-12-15 — Carpeta `.agents`
 
 ### Added
