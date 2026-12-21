@@ -16,7 +16,11 @@ use App\Http\Controllers\HomeDashboardController;
 use App\Http\Controllers\TaxDueCalendarController;
 use Illuminate\Support\Facades\Route;
 
-Route::view('/', 'welcome');
+Route::get('/', function () {
+    return auth()->check()
+        ? redirect()->route('dashboard')
+        : redirect()->route('login');
+});
 
 Route::middleware(['auth'])->group(function () {
     Route::get('/dashboard', HomeDashboardController::class)->name('dashboard');
