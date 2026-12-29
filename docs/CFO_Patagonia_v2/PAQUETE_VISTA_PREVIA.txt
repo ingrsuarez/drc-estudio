@@ -30,3 +30,8 @@ La copia publicable vigente está en docs/CFO_Patagonia_v2_preview/:
 datos reales, contacto.php, robots.txt y sitemap.xml.
 No regenerar esa carpeta con armar-vista-previa.ps1: el original v2
 todavía tiene marcadores [COMPLETAR_...] y pisaría el sitio listo.
+
+El formulario envía por SMTP autenticado con TLS. Las credenciales
+viven en /etc/cfopatagonia/smtp.php, fuera de la carpeta web y del repo.
+El ejemplo sin valores está en docs/CFO_Patagonia_smtp.example.php
+y no se sube al document root.
