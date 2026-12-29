@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#092b4d" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="description" content="Tablero de gestión de ejemplo de CFO Patagonia. Datos ficticios, no corresponde a un cliente real." />
+  <title>Tablero de ejemplo | CFO Patagonia</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="../assets/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" sizes="180x180" />
+  <link rel="preload" href="../fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body class="portal-body" data-page="tablero">
+  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="svg-icons" focusable="false">
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14m-7-7 7 7-7 7"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+  </svg>
+  <a class="skip-link" href="#contenido">Ir al contenido principal</a>
+  <div class="demo-banner" role="status"><strong>Datos de ejemplo</strong> · empresa ficticia de Oil &amp; Gas · no son cifras de un cliente ni un resultado garantizado</div>
+  <header class="site-header no-print">
+    <div class="container header-inner">
+      <a href="../index.html#inicio" class="brand" aria-label="CFO Patagonia, ir al inicio">
+        <picture>
+          <source srcset="../assets/logo-cfo-patagonia.webp" type="image/webp" />
+          <img src="../assets/logo-cfo-patagonia.png" alt="CFO Patagonia by DRC &amp; Co. — Finanzas, estrategia y control" width="480" height="160" />
+        </picture>
+      </a>
+      <nav class="desktop-nav" aria-label="Navegación principal">
+        <a href="../index.html#inicio" class="nav-link">Inicio</a>
+        <a href="tablero.html" class="nav-link is-active">Tablero</a>
+        <a href="../privacidad.html" class="nav-link">Privacidad</a>
+      </nav>
+      <div class="header-actions">
+        <button class="btn btn-outline" type="button" id="btn-salir">Cerrar sesión</button>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Abrir menú"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
+      </div>
+    </div>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Menú móvil" hidden>
+      <a href="../index.html#inicio">Inicio</a><a href="tablero.html">Tablero</a><a href="../privacidad.html">Privacidad</a>
+    </nav>
+  </header>
+
+  <div class="portal-bar">
+    <div class="container portal-bar-inner">
+      <div class="portal-ident">
+        <span class="kicker">Tablero de gestión · demostración</span>
+        <h1>Sur Andino Servicios Petroleros S.A.</h1>
+        <p>Empresa ficticia · segmento Oil &amp; Gas · fecha de corte 31/10/2026</p>
+      </div>
+      <div class="portal-tools">
+        <div class="currency-switch" role="group" aria-label="Selector de moneda">
+          <button type="button" data-currency="nominal" aria-pressed="true">Pesos nominales</button>
+          <button type="button" data-currency="constante" aria-pressed="false">Moneda constante</button>
+          <button type="button" data-currency="usd" aria-pressed="false">USD</button>
+        </div>
+        <button class="btn btn-accent no-print" type="button" id="btn-pdf">Descargar informe PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <main id="contenido" class="portal-main">
+    <div class="container">
+      <p class="demo-print-mark">Datos de ejemplo · no corresponden a un cliente real</p>
+      <div class="portal-toolbar">
+        <p class="meta" id="moneda-meta">Cifras en pesos nominales. Fecha de corte: 31/10/2026.</p>
+        <p class="meta no-print">Para guardar el PDF, elegí «Guardar como PDF» en el diálogo de impresión.</p>
+      </div>
+
+      <section aria-labelledby="kpis-title">
+        <h2 id="kpis-title" class="visually-hidden">Indicadores principales</h2>
+        <div class="kpi-grid" id="kpi-grid"></div>
+      </section>
+
+      <p id="charts-fallback" class="legal-note" hidden></p>
+      <div class="charts-grid">
+        <section class="chart-panel" aria-labelledby="caja-title">
+          <h2 id="caja-title">Caja a 13 semanas</h2>
+          <p class="panel-lead">Saldo de tesorería de ejemplo. En moneda constante, las semanas anteriores se reexpresan a pesos de octubre 2026.</p>
+          <div class="chart-frame"><canvas id="chart-caja" aria-label="Gráfico de caja a trece semanas, con datos de ejemplo"></canvas></div>
+        </section>
+        <section class="chart-panel" aria-labelledby="margen-title">
+          <h2 id="margen-title">Margen por contrato</h2>
+          <p class="panel-lead">Margen de contribución de tres contratos ficticios. El porcentaje no cambia al cambiar la moneda.</p>
+          <div class="chart-frame"><canvas id="chart-margen" aria-label="Gráfico de margen por contrato, con datos de ejemplo"></canvas></div>
+        </section>
+      </div>
+
+      <div class="two-col">
+        <section class="panel-card" aria-labelledby="aging-title">
+          <h2 id="aging-title">Facturas vencidas por cliente</h2>
+          <p class="panel-lead">Aging de ejemplo. Ningún cliente ni comprobante es real.</p>
+          <div class="chart-frame" style="height:180px;margin-bottom:8px"><canvas id="chart-aging" aria-label="Gráfico de facturas vencidas por cliente, con datos de ejemplo"></canvas></div>
+          <div class="table-scroll">
+          <table class="aging-table">
+            <thead>
+              <tr>
+                <th>Cliente (ficticio)</th>
+                <th>Comprobante</th>
+                <th class="num">Atraso</th>
+                <th class="num">Importe</th>
+                <th class="num">Estado</th>
+              </tr>
+            </thead>
+            <tbody id="aging-body"></tbody>
+          </table>
+          </div>
+        </section>
+
+        <section class="panel-card" aria-labelledby="alertas-title">
+          <h2 id="alertas-title">Alertas societarias y vencimientos</h2>
+          <p class="panel-lead">Calendario de ejemplo, armado por el estudio. No hay consulta automática a ARCA ni uso de claves fiscales.</p>
+          <ul class="alert-list">
+            <li>
+              <span class="badge badge-red">Cobranzas</span>
+              <div>Factura de Consorcio Valle con 67 días de atraso. Priorizar la gestión de cobro.<span class="when">Corte: 31/10/2026</span></div>
+            </li>
+            <li>
+              <span class="badge badge-amber">Societario</span>
+              <div>Actualización del beneficiario final pendiente en el ejemplo.<span class="when">Layla · seguimiento societario</span></div>
+            </li>
+            <li>
+              <span class="badge badge-amber">Fiscal</span>
+              <div>Vencimiento de IVA ARCA (ejemplo por terminación de CUIT): 17/11/2026.<span class="when">Lectura mensual del estudio, sin scraping</span></div>
+            </li>
+            <li>
+              <span class="badge badge-amber">Fiscal</span>
+              <div>Convenio Multilateral: 20/11/2026.<span class="when">Calendario de ejemplo</span></div>
+            </li>
+            <li>
+              <span class="badge badge-amber">Laboral</span>
+              <div>Vencimiento de nómina y F.931: 17/11/2026. El tablero muestra solo totales por área, nunca datos individuales.<span class="when">Ana · laborales</span></div>
+            </li>
+            <li>
+              <span class="badge badge-green">Societario</span>
+              <div>Asamblea ordinaria por estados al 31/12/2026: plazo de ejemplo hasta el 30/04/2027. Libros societarios al día en este escenario.<span class="when">Layla · IGJ / DPPJ</span></div>
+            </li>
+          </ul>
+        </section>
+      </div>
+
+      <section class="cfo-comment" aria-labelledby="comentario-title">
+        <h2 id="comentario-title">Comentario de CFO</h2>
+        <div id="cfo-texto"></div>
+      </section>
+
+      <section aria-labelledby="glosario-title">
+        <h2 id="glosario-title" class="visually-hidden">Cómo leer los indicadores</h2>
+        <div class="glossary">
+          <div><strong>Semanas de caja</strong> Saldo de tesorería dividido por la salida semanal de caja. En este ejemplo cubre 6,2 semanas.</div>
+          <div><strong>Días de cobro y de pago</strong> Demora media en cobrar (78 días, típica de operadoras en el ejemplo) y en pagar (45 días).</div>
+          <div><strong>Punto de equilibrio</strong> Ventas mensuales a partir de las cuales el resultado de gestión deja de ser negativo. Acá, $ 298 M nominales.</div>
+          <div><strong>Presión fiscal</strong> Impuestos del mes sobre el resultado antes de impuestos. Es una lectura de gestión, no reemplaza la declaración jurada.</div>
+          <div><strong>Costo laboral total</strong> Costo de personal del mes, también como porcentaje de las ventas. Solo totales, sin legajos.</div>
+          <div><strong>Moneda</strong> Nominal es el peso de cada mes. Constante reexpresa a pesos de octubre 2026 con un coeficiente de ejemplo. El dólar usa un tipo de cambio de ejemplo de $ 1.250. Ninguno es un índice oficial.</div>
+        </div>
+      </section>
+
+      <div class="portal-disclaimers">
+        <p><strong>DATOS DE EJEMPLO.</strong> Este tablero es un prototipo local de CFO Patagonia by DRC &amp; Co. Las cifras, los contratos, los clientes y los vencimientos son ficticios. Es un informe de gestión ilustrativo, no una auditoría de estados contables ni asesoramiento impositivo, y no reemplaza una declaración jurada.</p>
+        <p>En producción, cada cifra llevará fuente y fecha de corte, pasará por el control de calidad del estudio y la firmará el Cr. Daniel Coñumilla. El tratamiento de datos personales se rige por la <a href="../privacidad.html">Ley 25.326</a> y por los términos de servicio que autorice el estudio. Este prototipo no se publica ni se conecta a bases de clientes.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer no-print"><div class="container footer-main"><div class="footer-brand"><a href="../index.html#inicio" class="footer-brand-link" aria-label="CFO Patagonia, ir al inicio">
+        <span class="footer-mark"><picture>
+          <source srcset="../assets/isotipo-cfo-patagonia.webp" type="image/webp" />
+          <img src="../assets/isotipo-cfo-patagonia.png" alt="" width="128" height="136" />
+        </picture></span>
+        <span class="footer-wordmark">
+          <strong>CFO Patagonia</strong>
+          <small>by DRC &amp; Co.</small>
+          <em>Finanzas · Estrategia · Control</em>
+        </span>
+      </a></div><div class="footer-col"><h3>Explorar</h3><a href="../index.html#inicio">Inicio</a><a href="login.html">Acceso clientes</a></div><div class="footer-col"><h3>Legal</h3><a href="../privacidad.html">Política de privacidad</a></div></div><div class="container footer-bottom footer-legal"><span>© <span id="year"></span> CFO Patagonia · by DRC &amp; Co.</span><span><a href="../privacidad.html">Política de privacidad</a></span></div></footer>
+  <script src="../script.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="portal.js"></script>
+</body>
+</html>

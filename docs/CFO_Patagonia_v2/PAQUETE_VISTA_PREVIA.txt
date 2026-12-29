@@ -1,0 +1,31 @@
+CFO PATAGONIA | PAQUETE DE VISTA PREVIA
+=====================================
+
+Este archivo es interno. No se sube al servidor.
+
+La vista previa se genera con:
+  powershell -File docs/CFO_Patagonia_v2/armar-vista-previa.ps1
+
+Salida: docs/CFO_Patagonia_v2_preview/
+
+Incluir en la vista previa:
+- index.html
+- privacidad.html
+- styles.css
+- script.js
+- assets/
+- fonts/
+
+No incluir (documentación interna o demo fuera de alcance):
+- CAMBIOS.md
+- LEEME.txt
+- PAQUETE_VISTA_PREVIA.txt
+- armar-vista-previa.ps1
+- clientes/ (login.html, tablero.html, portal.js, 00_LEEME_portal.md)
+
+Decisión: clientes/ queda fuera de la vista previa.
+«Acceso clientes» se muestra como «Próximamente», sin enlace.
+
+Mientras existan marcadores [COMPLETAR_...] y [COMPLETAR_DOMINIO]:
+- index.html y privacidad.html llevan <meta name="robots" content="noindex, nofollow">.
+- Quitar ese meta cuando se completen los datos reales del cliente.

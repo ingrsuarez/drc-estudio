@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#092b4d" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="description" content="Acceso de clientes de CFO Patagonia. Esta página es una demostración local con datos ficticios." />
+  <title>Acceso clientes | CFO Patagonia</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="../assets/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" sizes="180x180" />
+  <link rel="preload" href="../fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body class="portal-body" data-page="login">
+  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="svg-icons" focusable="false">
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14m-7-7 7 7-7 7"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 2 9 4v6c0 6-4 9-9 10-5-1-9-4-9-10V6l9-4Z"/><path d="m8 12 3 3 5-6"/></symbol>
+  </svg>
+  <a class="skip-link" href="#contenido">Ir al contenido principal</a>
+  <div class="demo-banner" role="status"><strong>Demostración local</strong> · no hay datos reales de clientes ni un servidor de ingreso</div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html#inicio" class="brand" aria-label="CFO Patagonia, ir al inicio">
+        <picture>
+          <source srcset="../assets/logo-cfo-patagonia.webp" type="image/webp" />
+          <img src="../assets/logo-cfo-patagonia.png" alt="CFO Patagonia by DRC &amp; Co. — Finanzas, estrategia y control" width="480" height="160" />
+        </picture>
+      </a>
+      <nav class="desktop-nav" aria-label="Navegación principal">
+        <a href="../index.html#inicio" class="nav-link">Inicio</a>
+        <a href="../index.html#servicios" class="nav-link">Servicios</a>
+        <a href="../index.html#contacto" class="nav-link">Contacto</a>
+        <a href="login.html" class="nav-link is-active">Acceso clientes</a>
+      </nav>
+      <div class="header-actions">
+        <a href="../index.html#contacto" class="btn btn-accent nav-cta"><span class="cta-full">Solicitar diagnóstico</span><span class="cta-short">Diagnóstico</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Abrir menú"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
+      </div>
+    </div>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Menú móvil" hidden>
+      <a href="../index.html#inicio">Inicio</a><a href="../index.html#servicios">Servicios</a><a href="../index.html#contacto">Contacto</a><a href="login.html">Acceso clientes</a>
+    </nav>
+  </header>
+
+  <main id="contenido" class="login-main">
+    <div class="login-wrap">
+      <form class="login-card" id="login-form" method="post" action="#" novalidate>
+        <div class="form-heading">
+          <span class="form-icon"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span>
+          <div>
+            <h1>Acceso clientes</h1>
+            <p>Ingresá con tu correo y contraseña</p>
+          </div>
+        </div>
+        <div class="demo-creds">
+          <strong>Esta es una demo.</strong> El ingreso se simula en el navegador y no se envía a ningún servidor. Usá la cuenta de ejemplo:
+          <br />Correo: <code>demo@cfopatagonia.com.ar</code>
+          <br />Contraseña: <code>demo</code>
+        </div>
+        <div class="login-error" id="login-error" role="alert" hidden></div>
+        <label>Correo electrónico <span class="req">*</span>
+          <input name="email" type="email" autocomplete="username" inputmode="email" placeholder="nombre@empresa.com" required />
+        </label>
+        <label>Contraseña <span class="req">*</span>
+          <input name="password" type="password" autocomplete="current-password" required />
+        </label>
+        <button class="btn btn-accent form-submit" type="submit">Ingresar <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+        <p class="legal-note">Los tableros de clientes, cuando existan en producción, se tratarán como información confidencial de acuerdo con la <a href="../privacidad.html">Ley 25.326 de Protección de los Datos Personales</a>. Esta demostración no almacena datos personales reales ni los transmite. El acceso definitivo, las contraseñas y la publicación del portal los autoriza el Cr. Daniel Coñumilla.</p>
+      </form>
+    </div>
+  </main>
+
+  <footer class="site-footer"><div class="container footer-main"><div class="footer-brand"><a href="../index.html#inicio" class="footer-brand-link" aria-label="CFO Patagonia, ir al inicio">
+        <span class="footer-mark"><picture>
+          <source srcset="../assets/isotipo-cfo-patagonia.webp" type="image/webp" />
+          <img src="../assets/isotipo-cfo-patagonia.png" alt="" width="128" height="136" />
+        </picture></span>
+        <span class="footer-wordmark">
+          <strong>CFO Patagonia</strong>
+          <small>by DRC &amp; Co.</small>
+          <em>Finanzas · Estrategia · Control</em>
+        </span>
+      </a></div><div class="footer-col"><h3>Explorar</h3><a href="../index.html#servicios">Servicios</a><a href="../index.html#contacto">Contacto</a><a href="login.html">Acceso clientes</a></div><div class="footer-col"><h3>Legal</h3><a href="../privacidad.html">Política de privacidad</a></div></div><div class="container footer-bottom footer-legal"><span>© <span id="year"></span> CFO Patagonia · by DRC &amp; Co.</span><span><a href="../privacidad.html">Política de privacidad</a></span></div></footer>
+  <script src="../script.js"></script>
+  <script src="portal.js"></script>
+</body>
+</html>
