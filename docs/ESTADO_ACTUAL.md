@@ -1,6 +1,6 @@
 # Estado actual — DRC Estudio
 
-> Relevamiento del 2026-12-29 contra `origin/main` (`19cb76c`).  
+> Relevamiento del 2026-12-29 contra `origin/main` (`19cb76c`), corregido el mismo día.  
 > Fuentes: código, migraciones, rutas, tests y historial de Git. La documentación previa no se tomó como prueba.  
 > Este archivo no incluye datos fiscales de clientes.
 
@@ -12,15 +12,17 @@ En `main` el código de producto llega a **v0.18.0** (conciliación bancaria, PR
 
 `STATUS.md`, `ROADMAP.md` y `CHANGELOG.md` seguían diciendo que v0.18.0 estaba en revisión. Eso quedó desactualizado el mismo día del merge.
 
-La versión que corre en producción está **sin verificar**. Los agentes no acceden al VPS.
+La versión que corre en producción está **sin verificar**. El primer comando falló por `dubious ownership`. El comando corregido, con los usuarios del servidor, está en la sección 2.
 
 Los tests, corridos el 2026-12-29 en este worktree contra SQLite en memoria (`phpunit.xml`: `DB_CONNECTION=sqlite`, `DB_DATABASE=:memory:`), dieron **139/139** y **722** aserciones. No se usó la base de `.env`.
 
-Lo construido cubre login, tableros con PDF, caja a 13 semanas, calendario por terminación de CUIT, lectura de Tango y Bejerman, CSV y una conciliación banco–cobranza/pago. Falta el cierre mensual asistido, que es la primera prioridad del cliente. El resto de los 16 módulos está parcial o ausente.
+Lo construido cubre login, tableros con PDF, una caja a 13 semanas, calendario por terminación de CUIT, lectura de Tango y Bejerman, CSV y una conciliación banco–cobranza/pago. La caja queda **parcial**: la apertura suma créditos menos débitos del warehouse y el sync solo trae 30 días. Falta el cierre mensual asistido. El resto de los 16 módulos está parcial o ausente.
 
 La base SQLite local de desarrollo tiene un solo cliente, el de demostración (`demo-sa`), y filas de warehouse de origen `csv` y `labit`. Hay conexiones cargadas de `labit`, `tango`, `bejerman` y `csv`. No hay evidencia en el repo de un uso con datos reales de un cliente. `docs/Tablero/` no se abrió ni se describe acá.
 
 **Decisión de Rodrigo (2026-12-29):** drc-estudio, en Laravel, es el sistema principal. La App 1 (Next.js y PostgreSQL) corre en la PC local del estudio y es secundaria. No se despliega, no se integra y no se copia su código. Los dos sistemas no comparten base ni usuarios.
+
+**Landing:** va aparte y queda fuera de este sistema.
 
 ---
 
@@ -32,16 +34,15 @@ La base SQLite local de desarrollo tiene un solo cliente, el de demostración (`
 | v0.18.0 está en `main` | PR #2 mergeado; migración `database/migrations/2026_12_20_170000_create_bank_reconciliations_table.php`; ruta `admin.clients.reconciliation`; test `tests/Feature/Admin/BankReconciliationTest.php` |
 | Último tag | `v0.17.0`. Tags existentes: `v0.2.0` y `v0.4.0` a `v0.17.0`. Faltan `v0.1.0`, `v0.3.0` y `v0.18.0` |
 | Login con marca | PR #3 mergeado |
-| Landing en `main` | PR #4 mergeado. Queda fuera de este roadmap de producto |
+| Landing en `main` | PR #4 mergeado. Queda fuera de este sistema |
 
 Desactualizado al 2026-12-29:
 
-- `STATUS.md`: decía v0.17.0 en `main` y v0.18.0 en revisión (PR #2).
-- `ROADMAP.md`: la misma foto; backlog vacío.
+- `STATUS.md` y `ROADMAP.md` de `main`: decían v0.17.0 y v0.18.0 en revisión. Esta propuesta los corrige.
 - `CHANGELOG.md`: `[v0.18.0] — en revisión` y «No está mergeado. No hay tag.» El merge ya ocurrió; el tag sigue sin crearse.
 - `agent-bootstrap/prompts/en_proceso/v0.18.0-conciliacion-bancaria.md`: sigue en `en_proceso`.
 - `README.md`: habla de conectar ARCA y de «vender tableros». El código no tiene conector ARCA (`ConnectorManager` lo deja comentado) y el sistema es de uso exclusivo del estudio.
-- `BLUEPRINT.md`: `STATUS.md` lo nombra y el archivo no existe.
+- `BLUEPRINT.md`: no existe.
 - `docs/deploy-ubuntu-vps.md`: el boceto de backup no define retención ni prueba de restauración.
 
 ---
@@ -50,10 +51,15 @@ Desactualizado al 2026-12-29:
 
 **Sin verificar.**
 
-Comando de solo lectura para que lo corra Rodrigo en el VPS, sin `migrate`, sin `seed` y sin reiniciar servicios:
+El 2026-12-29 el comando anterior falló con `fatal: detected dubious ownership in repository at '/var/www/drc-estudio'`. Git no llegó a mostrar el commit y `artisan` no corrió.
+
+Comando de solo lectura para que lo corra Rodrigo en el VPS, con los usuarios del servidor, sin `migrate`, sin `seed` y sin reiniciar servicios:
 
 ```bash
-cd /var/www/drc-estudio && git rev-parse --abbrev-ref HEAD && git log -1 --oneline && git describe --tags --always && php artisan migrate:status
+cd /var/www/drc-estudio
+sudo -u deploy git log -1 --oneline
+sudo -u deploy git describe --tags --always
+sudo -u www-data php artisan migrate:status
 ```
 
 ---
@@ -78,6 +84,7 @@ cd /var/www/drc-estudio && git rev-parse --abbrev-ref HEAD && git log -1 --oneli
 | Base local de desarrollo | 1 cliente demo, warehouse chico `csv`/`labit`, conexiones de prueba. No se listan nombres, CUIT ni importes |
 | Tango / Bejerman contra un ERP real | Sin verificar. Los tests mockean la base |
 | Labit | El CHANGELOG de v0.3.0 dice que el API público todavía no publica `/api/v1/finance/*` |
+| Caja a 13 semanas | El tablero y la alerta existen. La apertura no usa un saldo informado: `CashFlowForecast::opening()` suma el warehouse |
 | Tablero Impuestos | La tabla `fact_tax_obligations` existe y el tablero la lee. Ningún conector ni el CSV la llenan. En la base local el conteo es 0 |
 | Producción | Sin verificar |
 | Módulos 1, 7–12, 14 y 15 | Nunca usados: no están en el código |
@@ -89,7 +96,7 @@ cd /var/www/drc-estudio && git rev-parse --abbrev-ref HEAD && git log -1 --oneli
 | # | Módulo | Estado | Evidencia |
 |---|---|---|---|
 | 1 | Cierre mensual asistido con Tango: checklist, días de cierre (meta: 5) y conciliación al mayor | **Falta** | No hay tabla, ruta ni test de cierre. v0.16.0 solo trae facturas, cobranzas, pagos y bancos. `WarehouseWriter` no tiene dominio de mayor |
-| 2 | Flujo de caja a 13 semanas, con alerta de faltante | **Hecho** | `CashFlowForecast`, plantilla `caja`, `PUT admin.dashboards.cash`, `tests/Feature/Admin/CashFlowDashboardTest.php`. El saldo de apertura suma créditos menos débitos históricos del warehouse, no un saldo informado por el banco |
+| 2 | Flujo de caja a 13 semanas, con alerta de faltante | **Parcial** | El tablero, las 13 semanas y «Faltante de caja» existen (`CashFlowForecast`, `PUT admin.dashboards.cash`, `CashFlowDashboardTest`). `opening()` suma créditos menos débitos de `fact_bank_movements` anteriores al lunes. `SyncClientConnectionJob` pide solo 30 días (`now()->subDays(30)`). Sin un saldo previo por cuenta, la apertura y la alerta pueden ser incorrectas. Si falta ese saldo, hoy la pantalla no avisa |
 | 3 | Tablero de clientes con login y PDF | **Hecho** | Login Breeze, `/tableros/{dashboard}`, `/tableros/{dashboard}/pdf`, `tests/Feature/DashboardPdfTest.php`. El cliente ve solo su `client_id` |
 | 4 | Calendario ARCA, DPR y Convenio por terminación de CUIT | **Hecho** | `tax_due_dates`, `/admin/vencimientos`, `/vencimientos`, `TaxDueCalendarTest`. Las fechas las carga el estudio. No hay scraping ni clave fiscal. No hay aviso automático |
 | 5 | Conectores Tango (Delta 4, 5 y 6) y Bejerman, e importación CSV/Excel. Solo lectura | **Parcial** | Tango y Bejerman: un `SELECT` por dominio (`TangoQuery`, `BejermanConnector`). CSV sí (`CsvWarehouseImport`). Excel no. No hay consultas armadas por versión Delta. El sync programado solo encola Labit (`SyncScheduledConnections`) |
@@ -100,7 +107,7 @@ cd /var/www/drc-estudio && git rev-parse --abbrev-ref HEAD && git log -1 --oneli
 | 10 | Cuentas corrientes, aging y carga masiva de comprobantes | **Falta** | Hay facturas en el warehouse y CSV de facturas. No hay saldo por tercero, aging ni lote de comprobantes |
 | 11 | Impuestos por archivo: subdiario de IVA, retenciones y percepciones recuperables con alerta | **Falta** | El tablero Impuestos lee `fact_tax_obligations` vacía. El calendario de vencimientos es otro módulo |
 | 12 | Sueldos y F.931 desde Aconpy: resumen, asiento y costo laboral solo por área | **Falta** | Sin importador. La regla de no mostrar sueldos individuales ya está escrita en el pedido |
-| 13 | Indicadores y alertas | **Parcial** | Hay faltante de caja y listado de vencimientos. No hay semanas de caja como indicador, márgenes, equilibrio, presión fiscal, saldos a favor, vencimientos societarios, partidas sin conciliar como alerta ni semáforo |
+| 13 | Indicadores y alertas | **Parcial** | Hay faltante de caja y listado de vencimientos. El faltante hereda el problema de apertura del módulo 2. No hay semanas de caja como indicador, márgenes, equilibrio, presión fiscal, saldos a favor, vencimientos societarios, partidas sin conciliar como alerta ni semáforo |
 | 14 | Pagos masivos: el estudio aprueba y el cliente libera en su homebanking. El sistema nunca paga | **Falta** | No hay lote de pagos. La regla de no escribir en el banco se cumple porque no hay integración de pagos |
 | 15 | Centralización de documentación (mail, WhatsApp, papel, Drive) con conservación por 10 años | **Falta** | drc-estudio no guarda documentos de clientes |
 | 16 | Roles por empresa, auditoría de accesos, doble factor y backup diario | **Parcial** | Hay roles `super_admin`, `analyst`, `client_admin`, `client_viewer` y `agent`. El usuario del cliente queda atado a un `client_id`. No hay cartera por analista, bitácora, 2FA ni backup operado desde la app. El deploy documenta un `pg_dump` diario sin retención |
@@ -111,10 +118,10 @@ Etapas posteriores, todavía **Falta**: factura electrónica, Libro IVA Digital,
 
 | Estado | Módulos |
 |---|---|
-| Hecho | 2, 3, 4 |
-| Parcial | 5, 6, 13, 16 |
+| Hecho | 3, 4 |
+| Parcial | 2, 5, 6, 13, 16 |
 | Falta | 1, 7, 8, 9, 10, 11, 12, 14, 15 |
-| Bloqueado por el cliente | Ninguno. Varios entregables dependen de datos que el cliente todavía no entregó (consultas Delta, extractos, padrones), y eso está anotado en el roadmap |
+| Bloqueado por el cliente | Ninguno. Varios entregables dependen de datos que el cliente todavía no entregó (consultas Delta, extractos, padrones, cantidad de empresas), y eso está anotado en el roadmap |
 
 ---
 
@@ -128,19 +135,20 @@ Lo que ya aísla:
 - La config de conexión se guarda con `encrypted:array`. La pantalla no reimprime clave ni `SELECT`.
 - Tango y Bejerman solo aceptan un `SELECT` con `:from` y `:to`.
 - El registro público está cerrado (`routes/auth.php`).
+- `fact_collections.id` y `fact_payments.id` son autoincrementales y únicos en toda la tabla. `bank_reconciliations.match_id` apunta a ese `id`. Un mismo `match_id` no puede pertenecer a dos clientes. El servicio además exige que la cobranza o el pago sea del mismo `client_id` (`BankReconciliationService::reconcile`). No hay un caso en el que el único `unique(['match_type', 'match_id'])` trabe a otra empresa.
 
 Riesgos:
 
-1. **`BelongsToClient` no aplica un scope global.** El aislamiento depende de que cada consulta recuerde `client_id`. Un olvido futuro mezcla clientes.
-2. **Un analista ve a todos los clientes.** No hay cartera. App 1 sí asigna `clientIds`; en drc-estudio eso todavía no existe.
-3. **`users.is_active` no se mira en el login web.** Solo el middleware de la API de agentes corta a un usuario inactivo. Hoy tampoco hay pantalla para desactivar un usuario del cliente.
-4. **Un cliente `suspended` no pierde el acceso web a sus tableros.** `ClientDashboardController` no lee `clients.status`. La API de agentes sí exige cliente activo.
-5. **`analyst` no tiene `users.manage` en el seeder**, y la ruta de usuarios del cliente solo mira el rol. El permiso y la ruta no dicen lo mismo.
-6. **`bank_reconciliations.match_id` es único por tipo en toda la base**, no por cliente (`unique(['match_type', 'match_id'])`). El servicio sí filtra por cliente, pero el índice puede trabar el mismo id interno de otra empresa.
-7. **La validación del `SELECT` es una lista de palabras.** La defensa real tiene que ser un usuario de SQL Server sin permiso de escritura. Eso no se puede verificar desde este repo.
-8. **No hay 2FA, ni bitácora de accesos, ni bloqueo por usuario inactivo.**
-9. **No hay CI.** Cada PR depende de tests locales.
-10. **Backup:** hay un ejemplo de `pg_dump` en el deploy. No hay retención, copia fuera del VPS ni prueba de restore documentada como hecha.
+1. **`BelongsToClient` no aplica un scope global.** El aislamiento depende de que cada consulta recuerde `client_id`. Un olvido futuro mezcla clientes. La propuesta de v0.19.0 está en `ROADMAP.md`.
+2. **Un analista ve a todos los clientes.** No hay cartera.
+3. **`users.is_active` no se mira en el login web ni en las rutas `auth`.** Solo el middleware de la API de agentes corta a un usuario inactivo. Una sesión ya abierta sigue viendo tablero y PDF. Hoy tampoco hay pantalla para desactivar un usuario del cliente.
+4. **Un cliente `suspended` no pierde el acceso web a sus tableros ni al PDF.** `ClientDashboardController` y `HomeDashboardController` no leen `clients.status`. La API de agentes sí exige cliente activo.
+5. **`analyst` no tiene `users.manage` en el seeder**, y `/admin/clients/{client}/users` solo mira el rol `super_admin|analyst`. El permiso y la ruta no dicen lo mismo. `client_admin` tiene `users.manage` y igual recibe 403 en esa ruta, porque no es usuario del estudio.
+6. **La validación del `SELECT` es una lista de palabras.** La defensa real tiene que ser un usuario de SQL Server sin permiso de escritura. Eso no se puede verificar desde este repo.
+7. **No hay 2FA ni bitácora de accesos.**
+8. **No hay CI.** Cada PR depende de tests locales.
+9. **Backup:** hay un ejemplo de `pg_dump` en el deploy. No hay retención, copia fuera del VPS ni prueba de restore documentada como hecha.
+10. **Caja:** la apertura y la alerta de faltante pueden mentir mientras no exista un saldo inicial por cuenta.
 
 Reglas que el código actual respeta: no guarda claves fiscales, no scrapea ARCA, no escribe en el ERP ni en el banco, y no muestra sueldos (porque todavía no importa sueldos).
 
@@ -172,22 +180,24 @@ La App 1 sigue como herramienta local secundaria. Lo que se reconstruya entra al
 
 1. ¿Qué versión está hoy en el VPS? Correr el comando de la sección 2.
 2. ¿Se crea el tag `v0.18.0` ahora que el PR #2 ya está en `main`?
-3. ¿Cuántas empresas hay hoy en el estudio y cuántas se proyectan para el primer año de uso?
-4. ¿Qué roles internos hacen falta además de propietario y analista? ¿Un analista debe ver solo su cartera?
-5. ¿Cuánto tiempo se retienen los backups diarios y dónde queda la copia de restore?
-6. ¿El analista puede crear usuarios del cliente? Hoy la ruta lo deja y el seeder no le da `users.manage`.
-7. ¿Se aprueba este roadmap, incluida la firma liviana del cierre y la bandeja de documentos propuestas desde App 1?
-8. ¿La landing mergeada en `main` se publica aparte, fuera de este sistema?
+3. ¿Qué roles internos hacen falta además de propietario y analista? ¿Un analista debe ver solo su cartera?
+4. ¿Cuánto tiempo se retienen los backups diarios y dónde queda la copia de restore?
+5. En v0.18.1, ¿el analista sigue creando usuarios del cliente? Hoy la ruta lo deja y el seeder no le da `users.manage`. La propuesta es exigir `users.manage` y dárselo solo a `super_admin`, salvo que indiques lo contrario.
+6. ¿Se aprueba este roadmap, incluida la firma liviana del cierre y la bandeja de documentos propuestas desde App 1?
+
+La landing va aparte y queda fuera de este sistema.
 
 ### Para el cliente
 
-1. ¿Qué versión de Tango usa cada empresa (Delta 4, 5 o 6) y quién entrega el usuario de SQL Server de solo lectura y los `SELECT`?
-2. ¿Qué empresas usan Bejerman y con qué alcance de lectura?
-3. ¿Cuál es el formato de extracto de Macro, Galicia, Nación, Santander, BPN y de cada otro banco (Excel, PDF u OFX), con un archivo de ejemplo ficticio o anonimizado?
-4. ¿Quién carga cada año las fechas de ARCA, DPR y Convenio por terminación de CUIT?
-5. ¿Cuál es el plan de cuentas estándar del estudio y un ejemplo de mapeo de un cliente?
-6. ¿Aconpy puede exportar el resumen y el F.931 sin detalle de personas, o hay que armar esa salida?
-7. ¿Qué casillas de mail, números de WhatsApp y carpetas de Drive entran al módulo de documentación?
-8. ¿La meta de 5 días de cierre corre desde el último día del mes o desde que llega la documentación?
-9. ¿El cliente tiene que ver el checklist de cierre o solo el estudio?
-10. ¿Hace falta el tablero Impuestos con obligaciones, o alcanza con el calendario de vencimientos hasta que existan los archivos de IVA?
+1. ¿Cuántas empresas atiende hoy el estudio y cuántas se proyectan para el primer año de uso?
+2. ¿Qué versión de Tango usa cada empresa (Delta 4, 5 o 6) y quién entrega el usuario de SQL Server de solo lectura y los `SELECT`?
+3. ¿Qué empresas usan Bejerman y con qué alcance de lectura?
+4. ¿Cuál es el formato de extracto de Macro, Galicia, Nación, Santander, BPN y de cada otro banco (Excel, PDF u OFX), con un archivo de ejemplo ficticio o anonimizado?
+5. ¿Quién carga cada año las fechas de ARCA, DPR y Convenio por terminación de CUIT?
+6. ¿Cuál es el plan de cuentas estándar del estudio y un ejemplo de mapeo de un cliente?
+7. ¿Aconpy puede exportar el resumen y el F.931 sin detalle de personas, o hay que armar esa salida?
+8. ¿Qué casillas de mail, números de WhatsApp y carpetas de Drive entran al módulo de documentación?
+9. ¿La meta de 5 días de cierre corre desde el último día del mes o desde que llega la documentación?
+10. ¿El cliente tiene que ver el checklist de cierre o solo el estudio?
+11. ¿Hace falta el tablero Impuestos con obligaciones, o alcanza con el calendario de vencimientos hasta que existan los archivos de IVA?
+12. Para cada cuenta bancaria del piloto, ¿cuál es el saldo inicial, a qué fecha, y quién lo informa?

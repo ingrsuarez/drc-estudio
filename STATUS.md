@@ -1,7 +1,7 @@
 # STATUS — DRC Estudio
 
 > Foto rápida para los agentes. El plan propuesto está en `ROADMAP.md`. El relevamiento está en `docs/ESTADO_ACTUAL.md`.
-> Última actualización: 2026-12-29 — código de **v0.18.0** en `main`. Tag `v0.18.0` pendiente. Producción **sin verificar**.
+> Última actualización: 2026-12-29 — código de **v0.18.0** en `main`. Tag `v0.18.0` pendiente. Producción **sin verificar**. Roadmap corregido tras la revisión de Rodrigo.
 > `BLUEPRINT.md` no existe. El detalle verificado está en `docs/ESTADO_ACTUAL.md`.
 
 ---
@@ -13,7 +13,7 @@
 | Versión actual en `main` | **v0.18.0** (PR #2 mergeado el 2026-12-21). Último tag: **v0.17.0** |
 | Última completada | **v0.18.0** — Conciliación bancaria |
 | En proceso | Ninguna versión de producto. Roadmap nuevo **propuesto, pendiente de aprobación de Rodrigo** |
-| Próxima recomendada | **v0.19.0** — Checklist de cierre y días de cierre, si Rodrigo aprueba el plan |
+| Próxima recomendada | **v0.18.1** — Saldo inicial de caja y bloqueo de acceso web, si Rodrigo aprueba el plan |
 | Pendientes en cola | 0 prompts de producto |
 | Rama de integración | `main` (no hay `develop`; crearla es decisión de Rodrigo) |
 | Producción | **Sin verificar** |
@@ -39,7 +39,7 @@ Merges en `main` que no cambian la versión de producto: PR #3 (marca del login)
 | v0.17.0 | Conector Bejerman | 2026-12-12 | Misma regla que Tango. El mismo identificador no pisa la fila de Tango. |
 | v0.16.0 | Conector Tango | 2026-12-12 | Un SELECT por dominio. La contraseña no se vuelve a mostrar. El Financiero ve esas filas. |
 | v0.15.0 | Calendario de vencimientos | 2026-12-12 | El cliente ve las fechas de la terminación de su CUIT. El estudio las carga. |
-| v0.14.0 | Caja a 13 semanas | 2026-12-12 | El cliente ve el faltante cuando el saldo de las semanas queda en rojo. |
+| v0.14.0 | Caja a 13 semanas | 2026-12-12 | El tablero y el faltante existen. El módulo queda parcial: la apertura suma el warehouse y el sync trae 30 días. |
 | v0.13.0 | Importación CSV | 2026-12-12 | El estudio carga un CSV. Si el archivo está mal, no se escribe ninguna fila. |
 | v0.12.0 | Lectura del warehouse | 2026-12-12 | El estudio ve las filas de facturas, cobranzas, pagos y bancos. |
 | v0.11.0 | Sync programado | 2026-12-12 | Labit activo se encola todos los días a las 06:00 de Argentina. |
@@ -65,5 +65,8 @@ Lee docs/ESTADO_ACTUAL.md y ROADMAP.md. El plan espera aprobación de Rodrigo.
 Producción, solo lectura, lo corre Rodrigo:
 
 ```bash
-cd /var/www/drc-estudio && git rev-parse --abbrev-ref HEAD && git log -1 --oneline && git describe --tags --always && php artisan migrate:status
+cd /var/www/drc-estudio
+sudo -u deploy git log -1 --oneline
+sudo -u deploy git describe --tags --always
+sudo -u www-data php artisan migrate:status
 ```
