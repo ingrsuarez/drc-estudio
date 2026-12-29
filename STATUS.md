@@ -1,7 +1,7 @@
 # STATUS — DRC Estudio
 
 > Foto rápida para los agentes. El plan propuesto está en `ROADMAP.md`. El relevamiento está en `docs/ESTADO_ACTUAL.md`.
-> Última actualización: 2026-12-29 — código de **v0.18.0** en `main`. Tag `v0.18.0` pendiente. Producción **sin verificar**. Roadmap corregido tras la revisión de Rodrigo.
+> Última actualización: 2026-12-29 — código de **v0.18.0** en `main` y en producción (`6c03fe1`). Tag `v0.18.0` pendiente. Roadmap corregido tras la revisión de Rodrigo.
 > `BLUEPRINT.md` no existe. El detalle verificado está en `docs/ESTADO_ACTUAL.md`.
 
 ---
@@ -16,7 +16,7 @@
 | Próxima recomendada | **v0.18.1** — Saldo inicial de caja y bloqueo de acceso web, si Rodrigo aprueba el plan |
 | Pendientes en cola | 0 prompts de producto |
 | Rama de integración | `main` (no hay `develop`; crearla es decisión de Rodrigo) |
-| Producción | **Sin verificar** |
+| Producción | **v0.18.0** en `6c03fe1`. Describe: `v0.17.0-11-g6c03fe1`. Migración `bank_reconciliations` corrida. Landing de `main` no desplegada |
 | Tests (2026-12-29, SQLite `:memory:`) | 139/139, 722 aserciones |
 
 Merges en `main` que no cambian la versión de producto: PR #3 (marca del login) y PR #4 (landing estática).
@@ -62,7 +62,7 @@ Merges en `main` que no cambian la versión de producto: PR #3 (marca del login)
 Lee docs/ESTADO_ACTUAL.md y ROADMAP.md. El plan espera aprobación de Rodrigo.
 ```
 
-Producción, solo lectura, lo corre Rodrigo:
+Producción, verificada el 2026-12-29: `6c03fe1`, `v0.17.0-11-g6c03fe1`, migraciones al día. Para repetir la lectura:
 
 ```bash
 cd /var/www/drc-estudio

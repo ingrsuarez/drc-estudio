@@ -12,7 +12,7 @@ En `main` el código de producto llega a **v0.18.0** (conciliación bancaria, PR
 
 `STATUS.md`, `ROADMAP.md` y `CHANGELOG.md` seguían diciendo que v0.18.0 estaba en revisión. Eso quedó desactualizado el mismo día del merge.
 
-La versión que corre en producción está **sin verificar**. El primer comando falló por `dubious ownership`. El comando corregido, con los usuarios del servidor, está en la sección 2.
+En producción corre el código de **v0.18.0**: commit `6c03fe1` (merge del PR #2). `git describe` da `v0.17.0-11-g6c03fe1`. La migración `bank_reconciliations` está corrida. `main` va dos commits adelante, solo con la landing (PR #4), que queda fuera de este sistema. El login con marca (PR #3) ya está dentro de `6c03fe1`.
 
 Los tests, corridos el 2026-12-29 en este worktree contra SQLite en memoria (`phpunit.xml`: `DB_CONNECTION=sqlite`, `DB_DATABASE=:memory:`), dieron **139/139** y **722** aserciones. No se usó la base de `.env`.
 
@@ -49,11 +49,18 @@ Desactualizado al 2026-12-29:
 
 ## 2. Producción
 
-**Sin verificar.**
+Verificado el 2026-12-29 con la salida de solo lectura que corrió Rodrigo.
 
-El 2026-12-29 el comando anterior falló con `fatal: detected dubious ownership in repository at '/var/www/drc-estudio'`. Git no llegó a mostrar el commit y `artisan` no corrió.
+| Campo | Valor |
+|---|---|
+| Commit | `6c03fe1` — `Merge pull request #2 from ingrsuarez/feature/v0.18.0-conciliacion-bancaria` |
+| Describe | `v0.17.0-11-g6c03fe1` (11 commits después del tag `v0.17.0`; no hay tag `v0.18.0`) |
+| Código de producto | v0.18.0, conciliación bancaria |
+| También incluido | PR #3, marca del login (`c55eb40` es ancestro de `6c03fe1`) |
+| No desplegado | PR #4, landing (`57d3e91` no es ancestro de `6c03fe1`). `main` = `19cb76c` |
+| Migraciones | Las 13 del repo figuran `Ran`, incluida `2026_12_20_170000_create_bank_reconciliations_table` en el batch 3 |
 
-Comando de solo lectura para que lo corra Rodrigo en el VPS, con los usuarios del servidor, sin `migrate`, sin `seed` y sin reiniciar servicios:
+El primer intento falló por `dubious ownership`. El comando que sí sirvió:
 
 ```bash
 cd /var/www/drc-estudio
@@ -86,7 +93,7 @@ sudo -u www-data php artisan migrate:status
 | Labit | El CHANGELOG de v0.3.0 dice que el API público todavía no publica `/api/v1/finance/*` |
 | Caja a 13 semanas | El tablero y la alerta existen. La apertura no usa un saldo informado: `CashFlowForecast::opening()` suma el warehouse |
 | Tablero Impuestos | La tabla `fact_tax_obligations` existe y el tablero la lee. Ningún conector ni el CSV la llenan. En la base local el conteo es 0 |
-| Producción | Sin verificar |
+| Producción | Código y esquema de v0.18.0 (`6c03fe1`). Esta verificación no mira si hay clientes reales cargados |
 | Módulos 1, 7–12, 14 y 15 | Nunca usados: no están en el código |
 
 ---
@@ -178,8 +185,8 @@ La App 1 sigue como herramienta local secundaria. Lo que se reconstruya entra al
 
 ### Para Rodrigo
 
-1. ¿Qué versión está hoy en el VPS? Correr el comando de la sección 2.
-2. ¿Se crea el tag `v0.18.0` ahora que el PR #2 ya está en `main`?
+1. ¿Se crea el tag `v0.18.0`? El código ya está en `main` y en producción (`6c03fe1`); el tag no.
+2. ¿Se despliega a producción solo el producto, dejando la landing fuera, cuando `main` avance?
 3. ¿Qué roles internos hacen falta además de propietario y analista? ¿Un analista debe ver solo su cartera?
 4. ¿Cuánto tiempo se retienen los backups diarios y dónde queda la copia de restore?
 5. En v0.18.1, ¿el analista sigue creando usuarios del cliente? Hoy la ruta lo deja y el seeder no le da `users.manage`. La propuesta es exigir `users.manage` y dárselo solo a `super_admin`, salvo que indiques lo contrario.
