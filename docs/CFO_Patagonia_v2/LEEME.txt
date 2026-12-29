@@ -1,0 +1,63 @@
+CFO PATAGONIA | SITIO WEB HTML - VERSIÓN 2
+====================================
+
+Los cambios respecto de la versión 1 y la lista de marcadores [COMPLETAR]
+están en CAMBIOS.md. No publiques el sitio hasta completar esos datos.
+La carpeta original de la versión 1 no se modificó.
+
+
+CONTENIDO
+- index.html: página web principal.
+- styles.css: diseño, colores y adaptación móvil.
+- script.js: navegación móvil, panel demostrativo y formulario.
+- assets/: logo original adaptado para web e ilustraciones SVG propias.
+
+PARA ABRIRLO EN WINDOWS
+1. Descomprimí el ZIP en una carpeta.
+2. Hacé doble clic en index.html.
+3. Se abre en el navegador predeterminado, incluso sin conexión a Internet.
+
+VERSIÓN EN UN SOLO ARCHIVO
+También se entrega CFO_Patagonia_WEB_DEMO.html: es un HTML autónomo que lleva
+CSS, JavaScript, logo e ilustraciones incrustados. Se puede abrir directamente.
+
+
+ACCESO DE CLIENTES (PROTOTIPO LOCAL)
+- El botón «Acceso clientes» del menú abre clientes/login.html.
+- Ingreso de demostración: demo@cfopatagonia.com.ar / demo.
+- El tablero (clientes/tablero.html) usa datos ficticios, claramente marcados.
+- La arquitectura recomendada para producción está en clientes/00_LEEME_portal.md.
+- No publicar ni subir a Hostinger este acceso hasta que lo autorice el Cr. Daniel Coñumilla.
+- Los gráficos del tablero requieren red (Chart.js por CDN).
+
+ANTES DE PUBLICAR
+1. Configurar el dominio y hosting (estáticos: GitHub Pages, Netlify, Vercel,
+   hosting tradicional Apache/Nginx o similar).
+2. Completar FORM_ENDPOINT en script.js (Formspree o backend) y el action
+   del formulario. Mientras quede el marcador [COMPLETAR_FORM_ENDPOINT], el
+   envío no se dirige a ningún servidor.
+3. Completar los marcadores de CAMBIOS.md: correo, teléfono, WhatsApp,
+   dominio, datos del responsable en privacidad.html, biografía y casos.
+4. Revisar los servicios, alcances, industrias y documentación publicable.
+5. Sustituir los importes ilustrativos del dashboard por una demo aprobada;
+   NO son datos reales de clientes ni resultados garantizados.
+6. Conectar agenda online si se desea ofrecer reservas directas.
+7. Personalizar SEO, dominio y OG image si corresponde.
+
+LOGOTIPO
+Se reutiliza el logo CFO PATAGONIA by DRC & Co. / FINANZAS · ESTRATEGIA · CONTROL
+sin la inscripción "360". El logo-web se recortó para retirar márgenes en
+blanco; el diseño y la composición se conservan.
+
+COLORES BASE
+Azul corporativo: #092B4D
+Verde/teal: #008D77
+Naranja CTA: #EA6417
+
+INTERACCIONES
+- Navegación por anclas y menú móvil.
+- Dashboard conceptual: cambiar entre Dashboard, Cash Flow, Forecast,
+  Resultados, Automatización y Agentes IA; el gráfico se actualiza.
+- Formulario: validación de campos y aviso transparente de modo demo.
+
+Proyecto: CFO Patagonia by DRC & Co.
