@@ -26,6 +26,7 @@ No incluir (documentación interna o demo fuera de alcance):
 Decisión: clientes/ queda fuera de la vista previa.
 «Acceso clientes» se muestra como «Próximamente», sin enlace.
 
-Mientras existan marcadores [COMPLETAR_...] y [COMPLETAR_DOMINIO]:
-- index.html y privacidad.html llevan <meta name="robots" content="noindex, nofollow">.
-- Quitar ese meta cuando se completen los datos reales del cliente.
+La copia publicable vigente está en docs/CFO_Patagonia_v2_preview/:
+datos reales, contacto.php, robots.txt y sitemap.xml.
+No regenerar esa carpeta con armar-vista-previa.ps1: el original v2
+todavía tiene marcadores [COMPLETAR_...] y pisaría el sitio listo.

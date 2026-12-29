@@ -38,26 +38,6 @@
     }
   });
 
-  function isPlaceholderHref(href) {
-    return typeof href === 'string' && href.includes('COMPLETAR');
-  }
-
-  function disablePlaceholderLinks() {
-    doc.querySelectorAll('a[href]').forEach((link) => {
-      if (!isPlaceholderHref(link.getAttribute('href'))) return;
-      link.removeAttribute('href');
-      link.classList.add('is-disabled');
-      link.setAttribute('aria-disabled', 'true');
-      link.removeAttribute('tabindex');
-    });
-    const wa = doc.querySelector('.whatsapp-float');
-    if (wa && (!wa.getAttribute('href') || isPlaceholderHref(wa.getAttribute('href')))) {
-      wa.hidden = true;
-      wa.removeAttribute('href');
-    }
-  }
-  disablePlaceholderLinks();
-
   function isHomeHash(href) {
     if (!href) return false;
     return href === '#inicio' || href.endsWith('#inicio') || href.endsWith('index.html') || href.endsWith('/');
@@ -165,17 +145,18 @@
   const yearEl=doc.getElementById('year');
   if (yearEl) yearEl.textContent=new Date().getFullYear();
 
-  // Completar con la URL de Formspree (https://formspree.io/f/xxxxx) o del backend que reciba POST.
-  // Mientras el valor sea el marcador o esté vacío, el formulario no se envía a ningún servidor.
-  const FORM_ENDPOINT = '[COMPLETAR_FORM_ENDPOINT]';
+  // Envío del formulario al script PHP propio del sitio (contacto.php), alojado en el mismo servidor.
+  const FORM_ENDPOINT = 'contacto.php';
   const form=doc.getElementById('contact-form');
   const feedback=doc.getElementById('form-feedback');
-  const endpointReady = typeof FORM_ENDPOINT === 'string' && FORM_ENDPOINT.trim() !== '' && !FORM_ENDPOINT.includes('COMPLETAR');
+  const submitBtn=form?.querySelector('button[type="submit"]');
 
-  if (form && endpointReady) {
-    form.setAttribute('action', FORM_ENDPOINT);
-  } else if (form) {
-    form.removeAttribute('action');
+  function showFeedback(text, state) {
+    if (!feedback) return;
+    feedback.textContent=text;
+    feedback.hidden=false;
+    feedback.classList.toggle('is-error', state==='error');
+    feedback.classList.toggle('is-ok', state==='ok');
   }
 
   form?.addEventListener('submit', event=>{
@@ -183,30 +164,34 @@
       event.preventDefault();
       return;
     }
-    if(!endpointReady){
-      event.preventDefault();
-      if (feedback) {
-        feedback.textContent='Todavía no podemos recibir consultas por este formulario. Dejanos tus datos más adelante, cuando el canal de contacto esté habilitado.';
-        feedback.hidden=false;
-      }
-      return;
-    }
-    // Envío por fetch para no forzar al visitante a salir de la página. Si falla, se usa el action nativo.
+    // Envío por fetch para no forzar al visitante a salir de la página. Si el navegador no soporta fetch, se usa el envío nativo.
+    if (typeof window.fetch !== 'function') return;
     event.preventDefault();
     const data=new FormData(form);
-    data.append('_subject', `Diagnóstico CFO Patagonia | ${data.get('empresa')}`);
-    feedback.hidden=false;
-    feedback.textContent='Enviando la consulta…';
+    if (submitBtn) submitBtn.disabled=true;
+    showFeedback('Enviando la consulta…', 'pending');
     fetch(FORM_ENDPOINT, {
       method: 'POST',
       body: data,
       headers: { 'Accept': 'application/json' }
-    }).then(res=>{
-      if(!res.ok) throw new Error('HTTP '+res.status);
-      feedback.textContent='Recibimos tu consulta. Te vamos a contactar a la brevedad.';
-      form.reset();
+    }).then(async res=>{
+      let payload=null;
+      try { payload=await res.json(); } catch (_) { payload=null; }
+      if (res.ok && payload && payload.ok) {
+        showFeedback(payload.message || 'Recibimos tu consulta. Te vamos a contactar a la brevedad.', 'ok');
+        form.reset();
+        return;
+      }
+      let msg=(payload && payload.error) || 'No pudimos enviar tu consulta.';
+      if (payload && payload.fields) {
+        const details=Object.values(payload.fields).filter(Boolean);
+        if (details.length) msg += ' ' + details.join(' ');
+      }
+      showFeedback(msg + ' Reintentá o escribinos por correo o WhatsApp.', 'error');
     }).catch(()=>{
-      feedback.textContent='No pudimos enviarla desde el navegador. Reintentá o escribinos por correo o WhatsApp.';
+      showFeedback('No pudimos enviar tu consulta. Revisá tu conexión y reintentá, o escribinos por correo o WhatsApp.', 'error');
+    }).finally(()=>{
+      if (submitBtn) submitBtn.disabled=false;
     });
   });
 })();
